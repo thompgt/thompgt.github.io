@@ -20,6 +20,7 @@ export const experience: Role[] = [
     company: 'Nomura Securities',
     title: 'Software Engineer',
     dates: 'Jul 2026 – Present',
+    summary: 'Working on AI development and governance for Nomura’s Market Risk Technology team.',
     points: [],
   },
   {
