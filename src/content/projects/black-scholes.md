@@ -11,6 +11,13 @@ highlights:
   - Pulls the live 10-year Treasury yield (^TNX) from **yfinance** as the risk-free rate, falling back to a fixed rate when the feed is unavailable.
   - Caches every calculation in **SQLite** through **SQLAlchemy 2**, keyed on a hash of the normalised inputs, with access counts, background writes, and cleanup of stale entries on startup; the browser keeps its own local cache so repeat inputs return instantly.
   - 'Built the front end in **React**, with sliders and debounced inputs that re-price as you type, plotting option value, payoff at expiry, and profit/loss against spot price in **Plotly.js**, plus a CAPM model that draws the security market line.'
+screenshots:
+  - src: https://raw.githubusercontent.com/thompgt/black-scholes/main/images/call_option_chart.png
+    alt: Line chart of call option value, payoff at expiry, and profit/loss against spot price, with the strike marked at 100
+    caption: An at-the-money one-year call (S = 100, K = 100, σ = 20%), priced above its payoff by its time value.
+  - src: https://raw.githubusercontent.com/thompgt/black-scholes/main/images/app_in_use.png
+    alt: The app with parameter sliders on the left and call and put prices, option charts, and all ten Greeks on the right
+    caption: The full app, with parameter sliders, call and put prices, both option charts, and the Greeks.
 stack:
   - { name: Python 3.13, color: '#3776AB', logo: python }
   - { name: FastAPI, color: '#009688', logo: fastapi }
