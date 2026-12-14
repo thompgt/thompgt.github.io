@@ -27,7 +27,7 @@ const monogram = (name: string) => name.replace(/[^A-Za-z]/g, '').slice(0, 2);
           type="button"
           data-filter={s.id}
           aria-pressed={i === 0 ? 'true' : 'false'}
-          class="ts-filter relative z-10 rounded-full border border-fg/10 px-4 py-2 text-sm font-medium transition-colors duration-300"
+          class="ts-filter relative z-10 rounded-full border border-fg/10 px-3 py-2 lg:px-4 text-sm font-medium transition-colors duration-300"
         >
           {s.label}
         </button>
@@ -39,7 +39,7 @@ const monogram = (name: string) => name.replace(/[^A-Za-z]/g, '').slice(0, 2);
   <div data-reveal class="relative">
     {
       techStack.map((s, i) => (
-        <ul data-panel={s.id} hidden={i !== 0} class="ts-panel grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <ul data-panel={s.id} hidden={i !== 0} class="ts-panel flex flex-wrap justify-center gap-4">
           {s.tools.map((t, j) => (
             <li class="ts-tile card" tabindex="0" style={`--i:${j}`} aria-label={`${t.name}: ${t.blurb}`}>
               <div class="ts-logo">
@@ -105,6 +105,21 @@ const monogram = (name: string) => name.replace(/[^A-Za-z]/g, '').slice(0, 2);
     border-color: transparent;
   }
 
+  /* Tiles sit in a centred, wrapping row: 2 / 3 / 4 per row, and a short last row
+     is centred instead of left-aligned. Widths subtract the 1rem gaps. */
+  .ts-tile {
+    width: calc((100% - 1rem) / 2);
+  }
+  @media (min-width: 40rem) {
+    .ts-tile {
+      width: calc((100% - 2rem) / 3);
+    }
+  }
+  @media (min-width: 64rem) {
+    .ts-tile {
+      width: calc((100% - 3rem) / 4);
+    }
+  }
   .ts-tile {
     position: relative;
     display: flex;

@@ -61,6 +61,11 @@ export const techStack: Stack[] = [
       { name: 'Apache Iceberg', blurb: 'Open table format', logos: ['https://iceberg.apache.org/assets/images/favicon-96x96.png'] },
       { name: 'NumPy', blurb: 'Fast numerical arrays', logos: [dev('numpy'), si('numpy')] },
       { name: 'Pandas', blurb: 'Dataframe wrangling', logos: [dev('pandas'), si('pandas')] },
+      {
+        name: 'Dask',
+        blurb: 'Parallel & out-of-core computing',
+        logos: ['https://raw.githubusercontent.com/dask/dask/main/docs/source/images/dask_icon.svg', si('dask')],
+      },
     ],
   },
   {
@@ -74,11 +79,13 @@ export const techStack: Stack[] = [
       { name: 'PostgreSQL', blurb: 'Relational workhorse', logos: [dev('postgresql'), si('postgresql')] },
       { name: 'Amazon S3', blurb: 'Cloud object storage', logos: [si('amazons3'), dev('amazonwebservices')] },
       { name: 'Neon', blurb: 'Serverless Postgres', logos: [si('neon')], glyph: 'database' },
+      { name: 'Redis', blurb: 'In-memory caching', logos: [dev('redis'), si('redis')] },
+      { name: 'Google BigQuery', blurb: 'Serverless data warehouse', logos: [si('googlebigquery'), dev('googlecloud')] },
     ],
   },
   {
     id: 'backend',
-    label: 'Backend',
+    label: 'SWE',
     tools: [
       { name: 'FastAPI', blurb: 'Typed Python APIs', logos: [dev('fastapi'), si('fastapi')] },
       { name: 'Node.js', blurb: 'JavaScript on the server', logos: [dev('nodejs'), si('nodedotjs')] },
@@ -87,6 +94,7 @@ export const techStack: Stack[] = [
       { name: 'Microservices', blurb: 'Small, independent services', logos: [], glyph: 'microservices' },
       { name: 'Webhooks', blurb: 'Event-driven integrations', logos: [], glyph: 'webhook' },
       { name: 'REST APIs', blurb: 'Resource-oriented interfaces', logos: [], glyph: 'api' },
+      { name: 'SQLAlchemy', blurb: 'Python ORM & SQL toolkit', logos: [dev('sqlalchemy'), si('sqlalchemy')] },
     ],
   },
   {
@@ -100,6 +108,7 @@ export const techStack: Stack[] = [
       { name: 'GitLab CI/CD', blurb: 'Pipelines & releases', logos: [dev('gitlab'), si('gitlab')] },
       { name: 'Jenkins', blurb: 'Build automation', logos: [dev('jenkins'), si('jenkins')] },
       { name: 'Maven', blurb: 'Java builds & dependencies', logos: [dev('maven'), si('apachemaven')] },
+      { name: 'Prometheus', blurb: 'Metrics & monitoring', logos: [dev('prometheus'), si('prometheus')] },
     ],
   },
 ];
