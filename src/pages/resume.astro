@@ -9,18 +9,18 @@ import { coursework, education, experience, resumeProjects, skills, type Role } 
 <Base title="Resume" description="Experience, education, and skills of Thomas Pequegnot.">
   <section class="pt-20 pb-8">
     <p data-reveal class="font-mono text-xs tracking-[0.2em] text-accent uppercase">Resume</p>
-    <h1 data-reveal class="mt-2 text-4xl font-semibold tracking-tight text-white sm:text-5xl">{site.name}</h1>
-    <p data-reveal class="mt-3 text-lg text-ink-300">{site.role}</p>
-    <div data-reveal class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-300">
-      <span class="inline-flex items-center gap-2"><Icon name="map-pin" class="size-4 text-ink-500" />{site.location}</span>
-      <a href={`mailto:${site.email}`} class="inline-flex items-center gap-2 hover:text-white">
-        <Icon name="mail" class="size-4 text-ink-500" />{site.email}
+    <h1 data-reveal class="mt-2 text-4xl font-semibold tracking-tight text-fg sm:text-5xl">{site.name}</h1>
+    <p data-reveal class="mt-3 text-lg text-body">{site.role}</p>
+    <div data-reveal class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-body">
+      <span class="inline-flex items-center gap-2"><Icon name="map-pin" class="size-4 text-muted" />{site.location}</span>
+      <a href={`mailto:${site.email}`} class="inline-flex items-center gap-2 hover:text-fg">
+        <Icon name="mail" class="size-4 text-muted" />{site.email}
       </a>
-      <a href={site.links.linkedin} class="inline-flex items-center gap-2 hover:text-white">
-        <Icon name="linkedin" class="size-4 text-ink-500" />LinkedIn
+      <a href={site.links.linkedin} class="inline-flex items-center gap-2 hover:text-fg">
+        <Icon name="linkedin" class="size-4 text-muted" />LinkedIn
       </a>
-      <a href={site.links.github} class="inline-flex items-center gap-2 hover:text-white">
-        <Icon name="github" class="size-4 text-ink-500" />GitHub
+      <a href={site.links.github} class="inline-flex items-center gap-2 hover:text-fg">
+        <Icon name="github" class="size-4 text-muted" />GitHub
       </a>
     </div>
   </section>
@@ -29,11 +29,11 @@ import { coursework, education, experience, resumeProjects, skills, type Role } 
     <SectionHeading eyebrow="Education" title="Education" />
     <div data-reveal class="card p-6">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 class="text-lg font-semibold text-white">{education.school}</h3>
-        <span class="font-mono text-xs text-ink-500">{education.graduation}</span>
+        <h3 class="text-lg font-semibold text-fg">{education.school}</h3>
+        <span class="font-mono text-xs text-muted">{education.graduation}</span>
       </div>
-      <p class="mt-1 text-ink-300">{education.degree}</p>
-      <p class="text-sm text-ink-500">Minor: {education.minor}</p>
+      <p class="mt-1 text-body">{education.degree}</p>
+      <p class="text-sm text-muted">Minor: {education.minor}</p>
     </div>
   </section>
 
@@ -48,11 +48,11 @@ import { coursework, education, experience, resumeProjects, skills, type Role } 
           {block.items.map((role: Role) => (
             <div data-reveal class="card p-6">
               <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h3 class="text-lg font-semibold text-white">{role.company}</h3>
-                <span class="font-mono text-xs text-ink-500">{role.dates}</span>
+                <h3 class="text-lg font-semibold text-fg">{role.company}</h3>
+                <span class="font-mono text-xs text-muted">{role.dates}</span>
               </div>
               <p class="text-sm text-accent">{role.title}</p>
-              <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink-300">
+              <ul class="mt-4 space-y-2 text-sm leading-relaxed text-body">
                 {role.points.map((pt) => (
                   <li class="flex gap-3">
                     <span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent/70" />
@@ -73,19 +73,19 @@ import { coursework, education, experience, resumeProjects, skills, type Role } 
       {
         skills.map((group) => (
           <div data-reveal class="card p-6">
-            <h3 class="font-mono text-xs tracking-[0.2em] text-ink-500 uppercase">{group.category}</h3>
+            <h3 class="font-mono text-xs tracking-[0.2em] text-muted uppercase">{group.category}</h3>
             <ul class="mt-4 flex flex-wrap gap-2">
               {group.items.map((s) => (
-                <li class="rounded-lg bg-white/5 px-3 py-1.5 text-sm text-ink-100">{s}</li>
+                <li class="rounded-lg bg-fg/5 px-3 py-1.5 text-sm text-fg">{s}</li>
               ))}
             </ul>
           </div>
         ))
       }
       <div data-reveal class="card p-6 sm:col-span-2">
-        <h3 class="font-mono text-xs tracking-[0.2em] text-ink-500 uppercase">Selected coursework</h3>
+        <h3 class="font-mono text-xs tracking-[0.2em] text-muted uppercase">Selected coursework</h3>
         <ul class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {coursework.map((c) => <li class="rounded-lg bg-white/5 px-3 py-2 text-sm text-ink-100">{c}</li>)}
+          {coursework.map((c) => <li class="rounded-lg bg-fg/5 px-3 py-2 text-sm text-fg">{c}</li>)}
         </ul>
       </div>
     </div>
