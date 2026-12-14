@@ -12,10 +12,10 @@ highlights:
   - Caches every calculation in **SQLite** through **SQLAlchemy 2**, keyed on a hash of the normalised inputs, with access counts, background writes, and cleanup of stale entries on startup; the browser keeps its own local cache so repeat inputs return instantly.
   - 'Built the front end in **React**, with sliders and debounced inputs that re-price as you type, plotting option value, payoff at expiry, and profit/loss against spot price in **Plotly.js**, plus a CAPM model that draws the security market line.'
 screenshots:
-  - src: https://raw.githubusercontent.com/thompgt/black-scholes/main/images/call_option_chart.png
+  - src: /images/projects/black-scholes-call-chart.png
     alt: Line chart of call option value, payoff at expiry, and profit/loss against spot price, with the strike marked at 100
     caption: An at-the-money one-year call (S = 100, K = 100, σ = 20%), priced above its payoff by its time value.
-  - src: https://raw.githubusercontent.com/thompgt/black-scholes/main/images/app_in_use.png
+  - src: /images/projects/black-scholes-app.png
     alt: The app with parameter sliders on the left and call and put prices, option charts, and all ten Greeks on the right
     caption: The full app, with parameter sliders, call and put prices, both option charts, and the Greeks.
 stack:
