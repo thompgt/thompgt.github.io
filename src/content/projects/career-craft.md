@@ -38,7 +38,7 @@ stackLayers:
   - { layer: Delivery, tools: 'uv and uv.lock, Docker and docker compose, GitHub Actions' }
 ---
 
-Career Craft is an MCP agent that allows a user to upload or paste a resume, parses metadata (skills, roles, experience), and recommends suitable job openings.
+Career Craft is an MCP agent that allows a user to upload or paste a resume, parses metadata (skills, roles, experience), and recommends suitable job openings. It started as a team final project for an AI course, where I did most of the development, and I have since carried it forward.
 
 ## Key features
 
