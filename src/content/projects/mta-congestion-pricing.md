@@ -2,8 +2,7 @@
 title: MTA Congestion Pricing Analysis
 summary: Interactive web app visualizing NYC congestion trends with 3D plots, weather overlays, and an AI agent for exploratory queries.
 tags: [Polars, Deck.gl, Geospatial, AI Agent]
-order: 2
-featured: true
+order: 3
 ---
 
 This interactive web app visualizes NYC congestion trends using 3D plots, real-time weather overlays, and time-series mapping. It includes a natural language AI agent for exploratory queries and uses fast dataframe tooling for large datasets.
