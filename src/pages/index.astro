@@ -5,7 +5,8 @@ import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import { site } from '../data/site';
-import { experience, interests, skills } from '../data/resume';
+import { experience, interests } from '../data/resume';
+import TechStack from '../components/TechStack.astro';
 
 const featured = (await getCollection('projects'))
   .filter((p) => p.data.featured)
@@ -106,6 +107,12 @@ const focus = ['Machine Learning', 'AI Development', 'Data Engineering', 'Databa
     </div>
   </section>
 
+  <!-- Tech stack -->
+  <section class="py-16">
+    <SectionHeading id="stack" eyebrow="Toolkit" title="Tech stack" />
+    <TechStack />
+  </section>
+
   <!-- Featured projects -->
   <section class="py-16">
     <SectionHeading eyebrow="Selected work" title="Featured projects" />
@@ -145,25 +152,6 @@ const focus = ['Machine Learning', 'AI Development', 'Data Engineering', 'Databa
     <a href="/resume" data-reveal class="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-fg">
       Full resume <Icon name="arrow-right" class="size-4 transition group-hover:translate-x-0.5" />
     </a>
-  </section>
-
-  <!-- Skills -->
-  <section class="py-16">
-    <SectionHeading eyebrow="Toolkit" title="Skills" />
-    <div class="grid gap-5 sm:grid-cols-2">
-      {
-        skills.map((group) => (
-          <div data-reveal class="card p-6">
-            <h3 class="font-mono text-xs tracking-[0.2em] text-muted uppercase">{group.category}</h3>
-            <ul class="mt-4 flex flex-wrap gap-2">
-              {group.items.map((s) => (
-                <li class="rounded-lg bg-fg/5 px-3 py-1.5 text-sm text-fg transition hover:bg-accent/15">{s}</li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
-    </div>
   </section>
 
   <!-- Contact -->

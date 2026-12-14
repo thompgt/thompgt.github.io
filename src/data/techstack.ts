@@ -1,0 +1,99 @@
+// Tech stack shown on the home page. Each tool lists logo sources in order of
+// preference; the component falls back to the next one if a logo fails to load,
+// and finally to `glyph` (an inline icon from TechStack.astro) or a monogram.
+
+const dev = (name: string, variant = 'original') =>
+  `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${name}/${name}-${variant}.svg`;
+const si = (slug: string) => `https://cdn.simpleicons.org/${slug}`;
+
+export type Glyph = 'database' | 'rag' | 'microservices' | 'webhook' | 'api' | 'arrow';
+
+export interface Tool {
+  name: string;
+  blurb: string;
+  logos: string[];
+  glyph?: Glyph;
+}
+
+export interface Stack {
+  id: string;
+  label: string;
+  tools: Tool[];
+}
+
+export const techStack: Stack[] = [
+  {
+    id: 'languages',
+    label: 'Languages',
+    tools: [
+      { name: 'Python', blurb: 'My everyday language for data & ML', logos: [dev('python'), si('python')] },
+      { name: 'Java', blurb: 'Enterprise services & backends', logos: [dev('java'), si('openjdk')] },
+      { name: 'C++', blurb: 'Performance-critical code', logos: [dev('cplusplus'), si('cplusplus')] },
+      { name: 'Bash', blurb: 'Scripting & automation', logos: [dev('bash'), si('gnubash')] },
+      { name: 'SQL', blurb: 'Querying & modelling data', logos: [dev('azuresqldatabase')], glyph: 'database' },
+      { name: 'JavaScript', blurb: 'Web front-ends & tooling', logos: [dev('javascript'), si('javascript')] },
+    ],
+  },
+  {
+    id: 'ml',
+    label: 'ML / AI Engineering',
+    tools: [
+      { name: 'PyTorch', blurb: 'Deep learning models', logos: [dev('pytorch'), si('pytorch')] },
+      { name: 'Scikit-learn', blurb: 'Classical ML pipelines', logos: [dev('scikitlearn'), si('scikitlearn')] },
+      { name: 'LangChain', blurb: 'LLM application chains', logos: [si('langchain'), dev('langchain')] },
+      { name: 'Claude Code', blurb: 'Agentic coding workflows', logos: [si('claude'), si('anthropic')] },
+      { name: 'RAG', blurb: 'Retrieval-augmented generation', logos: [], glyph: 'rag' },
+      { name: 'MCP', blurb: 'Model Context Protocol servers', logos: [si('modelcontextprotocol')] },
+    ],
+  },
+  {
+    id: 'data-eng',
+    label: 'Data Engineering',
+    tools: [
+      { name: 'Apache Arrow', blurb: 'Columnar in-memory format', logos: [si('apachearrow')], glyph: 'arrow' },
+      { name: 'Apache Parquet', blurb: 'Columnar file storage', logos: [si('apacheparquet')] },
+      { name: 'Apache Iceberg', blurb: 'Open table format', logos: ['https://iceberg.apache.org/assets/images/favicon-96x96.png'] },
+      { name: 'NumPy', blurb: 'Fast numerical arrays', logos: [dev('numpy'), si('numpy')] },
+      { name: 'Pandas', blurb: 'Dataframe wrangling', logos: [dev('pandas'), si('pandas')] },
+    ],
+  },
+  {
+    id: 'storage',
+    label: 'Data Storage',
+    tools: [
+      { name: 'MinIO', blurb: 'S3-compatible object storage', logos: [si('minio')] },
+      { name: 'SQL Server', blurb: 'Relational warehouse', logos: [dev('microsoftsqlserver'), si('microsoftsqlserver')], glyph: 'database' },
+      { name: 'DuckDB', blurb: 'In-process analytics', logos: [si('duckdb'), dev('duckdb')] },
+      { name: 'Dremio', blurb: 'Lakehouse query engine', logos: ['https://www.dremio.com/apple-touch-icon.png', 'https://github.com/dremio.png?size=96'], glyph: 'database' },
+      { name: 'PostgreSQL', blurb: 'Relational workhorse', logos: [dev('postgresql'), si('postgresql')] },
+      { name: 'Amazon S3', blurb: 'Cloud object storage', logos: [si('amazons3'), dev('amazonwebservices')] },
+      { name: 'Neon', blurb: 'Serverless Postgres', logos: [si('neon')], glyph: 'database' },
+    ],
+  },
+  {
+    id: 'backend',
+    label: 'Backend & APIs',
+    tools: [
+      { name: 'FastAPI', blurb: 'Typed Python APIs', logos: [dev('fastapi'), si('fastapi')] },
+      { name: 'Node.js', blurb: 'JavaScript on the server', logos: [dev('nodejs'), si('nodedotjs')] },
+      { name: 'React', blurb: 'Component-driven UIs', logos: [dev('react'), si('react')] },
+      { name: 'Flask', blurb: 'Lightweight Python services', logos: [dev('flask'), si('flask')] },
+      { name: 'Microservices', blurb: 'Small, independent services', logos: [], glyph: 'microservices' },
+      { name: 'Webhooks', blurb: 'Event-driven integrations', logos: [], glyph: 'webhook' },
+      { name: 'REST APIs', blurb: 'Resource-oriented interfaces', logos: [], glyph: 'api' },
+    ],
+  },
+  {
+    id: 'devops',
+    label: 'DevOps',
+    tools: [
+      { name: 'Git', blurb: 'Version control', logos: [dev('git'), si('git')] },
+      { name: 'Docker', blurb: 'Containerised workloads', logos: [dev('docker'), si('docker')] },
+      { name: 'Kubernetes', blurb: 'Container orchestration', logos: [dev('kubernetes'), si('kubernetes')] },
+      { name: 'Helm', blurb: 'Kubernetes packaging', logos: [dev('helm'), si('helm')] },
+      { name: 'GitLab CI/CD', blurb: 'Pipelines & releases', logos: [dev('gitlab'), si('gitlab')] },
+      { name: 'Jenkins', blurb: 'Build automation', logos: [dev('jenkins'), si('jenkins')] },
+      { name: 'Maven', blurb: 'Java builds & dependencies', logos: [dev('maven'), si('apachemaven')] },
+    ],
+  },
+];
