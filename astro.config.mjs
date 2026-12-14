@@ -1,0 +1,26 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
+
+// https://astro.build/config
+export default defineConfig({
+  site: 'https://thompgt.github.io',
+  trailingSlash: 'ignore',
+  // Keep old Jekyll URLs working so existing links don't break.
+  redirects: {
+    '/about': '/',
+    '/cv': '/resume',
+    '/resume.html': '/resume',
+    '/skills': '/resume#skills',
+    '/portfolio': '/projects',
+    '/portfolio/automated-essay-grading': '/projects/automated-essay-grading',
+    '/portfolio/career-craft': '/projects/career-craft',
+    '/portfolio/fast-f1': '/projects/fast-f1',
+    '/portfolio/market-forecasting': '/projects/market-forecasting',
+    '/portfolio/mta-congestion-pricing': '/projects/mta-congestion-pricing',
+    '/portfolio/slide-quant': '/projects/slide-quant',
+  },
+  vite: {
+    plugins: [tailwindcss()],
+  },
+});

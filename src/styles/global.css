@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --color-ink-950: #07080c;
+  --color-ink-900: #0d0f16;
+  --color-ink-800: #151823;
+  --color-ink-700: #222636;
+  --color-ink-500: #5b6178;
+  --color-ink-300: #a3a8bd;
+  --color-ink-100: #e6e8f0;
+
+  --color-accent: #7c9cff;
+  --color-accent-2: #c084fc;
+  --color-accent-3: #2dd4bf;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth bg-ink-950 text-ink-100 antialiased;
+    color-scheme: dark;
+  }
+  ::selection {
+    @apply bg-accent/40 text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@utility text-gradient {
+  @apply bg-gradient-to-r from-accent via-accent-2 to-accent-3 bg-clip-text text-transparent;
+}
+
+@utility card {
+  @apply rounded-2xl border border-white/8 bg-ink-900/70 backdrop-blur-sm transition duration-300;
+}
+
+/* Elements marked data-reveal fade up as they scroll into view (see Base.astro). */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s ease;
+  }
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(4%, -6%) scale(1.08);
+  }
+}
+.animate-drift {
+  animation: drift 18s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-drift {
+    animation: none;
+  }
+}
