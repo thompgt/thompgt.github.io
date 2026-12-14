@@ -19,7 +19,8 @@ npm run preview   # serve the production build locally
 | What | Where |
 | --- | --- |
 | Name, bio, links, nav | `src/data/site.ts` |
-| Experience, education, skills, coursework | `src/data/resume.ts` |
+| Experience (home page cards) | `src/data/resume.ts` |
+| Résumé PDF (shown on `/resume`, linked from Contact) | `public/resume.pdf` |
 | Home page tech stack (categories, tools, logos) | `src/data/techstack.ts` |
 | Projects (one Markdown file each) | `src/content/projects/` |
 | Pages | `src/pages/` |
@@ -27,8 +28,10 @@ npm run preview   # serve the production build locally
 | Theme colors, fonts, animations | `src/styles/global.css` |
 | Images and static files | `public/` |
 
-To turn on the résumé download button in the Contact section, put the PDF in `public/`
-(e.g. `public/resume.pdf`) and set `resumePdf: '/resume.pdf'` in `src/data/site.ts`.
+The `/resume` page shows the PDF set by `resumePdf` in `src/data/site.ts` in a zoomable
+viewer (`src/components/PdfViewer.astro`, using PDF.js), and the Contact button downloads it.
+To update the résumé, replace `public/resume.pdf` with a file of the same name; remove the
+phone number first, since the file is public.
 
 To add a project, copy any file in `src/content/projects/`, edit the front matter
 (`title`, `summary`, `tags`, `order`, optional `repo` / `demo` links) and the body.

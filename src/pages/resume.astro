@@ -1,10 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import SectionHeading from '../components/SectionHeading.astro';
+import PdfViewer from '../components/PdfViewer.astro';
 import { site } from '../data/site';
-import { rich } from '../lib/rich';
-import { coursework, education, experience, resumeProjects, skills, type Role } from '../data/resume';
 ---
 
 <Base title="Resume" description="Experience, education, and skills of Thomas Pequegnot.">
@@ -24,94 +22,13 @@ import { coursework, education, experience, resumeProjects, skills, type Role } 
         <Icon name="github" class="size-4 text-muted" />GitHub
       </a>
     </div>
-    {
-      site.resumePdf && (
-        <div data-reveal class="mt-8 flex flex-wrap gap-3">
-          <a
-            href={site.resumePdf}
-            target="_blank"
-            rel="noopener"
-            class="inline-flex items-center gap-2 rounded-xl bg-fg px-5 py-3 text-sm font-semibold text-cream transition hover:bg-accent"
-          >
-            <Icon name="file-pdf" class="size-4" /> View PDF
-          </a>
-          <a
-            href={site.resumePdf}
-            download="Thomas_Pequegnot_Resume.pdf"
-            class="inline-flex items-center gap-2 rounded-xl border border-fg/20 px-5 py-3 text-sm font-semibold text-fg transition hover:border-accent hover:text-accent"
-          >
-            <Icon name="download" class="size-4" /> Download
-          </a>
-        </div>
-      )
-    }
-  </section>
-
-  <section class="py-12">
-    <SectionHeading eyebrow="Education" title="Education" />
-    <div data-reveal class="card p-6">
-      <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 class="text-lg font-semibold text-fg">{education.school}</h3>
-        <span class="font-mono text-xs text-muted">{education.graduation}</span>
-      </div>
-      <p class="mt-1 text-body">{education.degree}</p>
-      <p class="text-sm text-muted">Minor: {education.minor}</p>
-    </div>
   </section>
 
   {
-    [
-      { eyebrow: 'Experience', title: 'Experience', items: experience },
-      { eyebrow: 'Projects', title: 'Academic projects', items: resumeProjects },
-    ].map((block) => (
-      <section class="py-12">
-        <SectionHeading eyebrow={block.eyebrow} title={block.title} />
-        <div class="space-y-5">
-          {block.items.map((role: Role) => (
-            <div data-reveal class="card p-6">
-              <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h3 class="text-lg font-semibold text-fg">{role.company}</h3>
-                <span class="font-mono text-xs text-muted">{role.dates}</span>
-              </div>
-              <p class="text-sm text-accent">{role.title}</p>
-              {role.points.length > 0 && (
-                <ul class="mt-4 space-y-2 text-sm leading-relaxed text-body">
-                  {role.points.map((pt) => (
-                    <li class="flex gap-3">
-                      <span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent/70" />
-                      <span set:html={rich(pt)} />
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))}
-        </div>
+    site.resumePdf && (
+      <section data-reveal class="pb-16">
+        <PdfViewer src={site.resumePdf} downloadName="Thomas_Pequegnot_Resume.pdf" title={`${site.name} resume`} />
       </section>
-    ))
+    )
   }
-
-  <section class="py-12">
-    <SectionHeading id="skills" eyebrow="Toolkit" title="Skills & coursework" />
-    <div class="grid gap-5 sm:grid-cols-2">
-      {
-        skills.map((group) => (
-          <div data-reveal class="card p-6">
-            <h3 class="font-mono text-xs tracking-[0.2em] text-muted uppercase">{group.category}</h3>
-            <ul class="mt-4 flex flex-wrap gap-2">
-              {group.items.map((s) => (
-                <li class="rounded-lg bg-fg/5 px-3 py-1.5 text-sm text-fg">{s}</li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
-      <div data-reveal class="card p-6 sm:col-span-2">
-        <h3 class="font-mono text-xs tracking-[0.2em] text-muted uppercase">Selected coursework</h3>
-        <ul class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {coursework.map((c) => <li class="rounded-lg bg-fg/5 px-3 py-2 text-sm text-fg">{c}</li>)}
-        </ul>
-      </div>
-    </div>
-  </section>
 </Base>
