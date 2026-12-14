@@ -62,6 +62,7 @@ export const experience: Role[] = [
     company: 'GBCS Group',
     title: 'Research Intern',
     dates: 'May 2023 – Aug 2023',
+    summary: 'Conducted market research and built reports for GBCS’s GSE and GHG emissions projects.',
     points: [
       'Evaluated industry trends, best practices, and cutting-edge technologies to inform data-driven fleet management strategies.',
       'Researched sources of GHG emissions in aviation and land sectors across entire life cycles, covering over **200** diverse assets.',
