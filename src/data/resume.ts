@@ -2,6 +2,9 @@ export type Role = {
   company: string;
   title: string;
   dates: string;
+  /** One line shown on the collapsed home-page card. Defaults to the first point. */
+  summary?: string;
+  /** Bullets; wrap text in **double asterisks** to bold it. */
   points: string[];
 };
 
@@ -44,10 +47,15 @@ export const experience: Role[] = [
     company: 'NYU Motorsports',
     title: 'Director of Operations',
     dates: 'Sep 2023 – May 2025',
+    summary:
+      'Led the NYU Motorsports operations team, building a culture of unity and collaboration across every corner of the club.',
     points: [
-      'Executed A/B testing to evaluate the effectiveness of various marketing strategies, achieving a historic $50,000+ in fundraising.',
-      'Personally secured over 30 partnerships with firms including Perplexity, Monster Energy, and Sigmatex totaling over $30,000.',
-      'Designed over 10 dashboards with Power BI, providing valuable insights into team demographics and budget allocation.',
+      'Led the operations division spanning marketing, business, and media, managing **3** subteam leads and **20+** members to win sponsors, streamline day-to-day operations, and deliver a compelling business pitch.',
+      'Achieved a historic **$50,000+** fundraising result by leading the finance, business, and media teams with an effective marketing strategy.',
+      'Personally secured over **50** partnerships with firms including **Perplexity**, **Monster Energy**, and Sigmatex, totaling over **$30,000**.',
+      'Joined frequent calls alongside teammates with representatives from real corporations, negotiating deals that brought in cash and in-kind assets of lasting value to the team.',
+      'Designed over **10** **Power BI** dashboards giving insight into team demographics and budget allocation, driving a **20%** increase in data-driven decision-making and a **10%** improvement in budget utilization.',
+      'Executed **A/B testing** across marketing strategies to refine outreach messaging and cold-calling approaches.',
     ],
   },
   {
@@ -56,8 +64,8 @@ export const experience: Role[] = [
     dates: 'May 2023 – Aug 2023',
     points: [
       'Evaluated industry trends, best practices, and cutting-edge technologies to inform data-driven fleet management strategies.',
-      'Researched sources of GHG emissions in aviation and land sectors across entire life cycles, covering over 200 diverse assets.',
-      'Conducted thorough market research and analysis on over 50 prospective GSE assets and wrote detailed reports for each asset.',
+      'Researched sources of GHG emissions in aviation and land sectors across entire life cycles, covering over **200** diverse assets.',
+      'Conducted thorough market research and analysis on over **50** prospective GSE assets and wrote detailed reports for each asset.',
     ],
   },
 ];

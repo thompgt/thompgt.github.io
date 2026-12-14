@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import { site } from '../data/site';
+import { rich } from '../lib/rich';
 import { coursework, education, experience, resumeProjects, skills, type Role } from '../data/resume';
 ---
 
@@ -57,7 +58,7 @@ import { coursework, education, experience, resumeProjects, skills, type Role } 
                   {role.points.map((pt) => (
                     <li class="flex gap-3">
                       <span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent/70" />
-                      <span>{pt}</span>
+                      <span set:html={rich(pt)} />
                     </li>
                   ))}
                 </ul>
