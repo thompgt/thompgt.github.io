@@ -24,13 +24,16 @@ export const experience: Role[] = [
   },
   {
     company: 'Nomura Securities',
-    title: 'Software Developer Intern',
+    title: 'Software Engineering Intern',
     dates: 'Jun 2024 – Aug 2025',
+    summary:
+      'Two-time summer intern automating how reflections are built on Nomura’s Dremio lakehouse platform.',
     points: [
-      'Designed a clustering-based reflection strategy within data lakehouse architecture, improving query execution times by 200%.',
-      'Implemented unsupervised learning algorithms such as DBSCAN, KMeans, and Agglomerative clustering to group SQL query metadata and generate 7 optimized Apache Iceberg reflections, improving query performance and resource efficiency.',
-      'Built an automated pipeline with a dedicated stage for difference-in-differences (DID) testing using Dremio’s workload tool.',
-      'Deployed containerized machine learning pipelines using Kubernetes and Helm charts, enabling scalable orchestration.',
+      'Designed a clustering-based reflection strategy within **Dremio**’s lakehouse architecture, improving query execution times by **200%**.',
+      'Used clustering algorithms to group **SQL** query metadata and generate **7** optimized **Apache Iceberg** reflections, deploying the pipeline via **Helm** charts on a Kubernetes cluster to keep reflections aligned with evolving query patterns.',
+      'Built an automated pipeline with a dedicated stage for difference-in-differences (DID) testing using **Dremio**’s workload tool.',
+      'Streamlined model development with **MLflow** to track experiments, log feature importance, and tune hyperparameters.',
+      'Architected a continuous learning loop that monitored cluster decay against incoming lakehouse workloads, flagging when reflections needed regenerating.',
     ],
   },
   {
