@@ -3,6 +3,10 @@ title: ApexList
 summary: A Letterboxd-style social platform for rating, reviewing, and ranking athletes across the NBA, F1, soccer, MLB, and NFL, with AI agents that build each athlete's profile.
 tags: [React, FastAPI, PostgreSQL, MCP]
 order: 0.5
+cover: /images/projects/apex-list-sports-balls.jpg
+coverCredit:
+  text: 'Card photo: Balls, by Marcus Quigmire, CC BY-SA 2.0'
+  url: https://commons.wikimedia.org/wiki/File:Balls_(3078867052).jpg
 highlights:
   - Lets users rate athletes on a 1–10 scale, write reviews, follow other users, and browse community "GOAT" lists ranked with Bayesian ratings, behind an async **FastAPI** + **SQLAlchemy** API.
   - Builds athlete profiles with a **FastMCP** ingestion server whose tools pull stats from sources like the Ergast F1 and NBA APIs, scrape web context, and synthesize validated **Pydantic** profiles with an LLM.
