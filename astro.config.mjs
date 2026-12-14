@@ -9,8 +9,8 @@ export default defineConfig({
   // Keep old Jekyll URLs working so existing links don't break.
   redirects: {
     '/about': '/',
+    '/contact': '/#contact',
     '/cv': '/resume',
-    '/resume.html': '/resume',
     '/skills': '/resume#skills',
     '/portfolio': '/projects',
     '/portfolio/automated-essay-grading': '/projects/automated-essay-grading',

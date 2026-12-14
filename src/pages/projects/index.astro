@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="Projects" description="Machine learning, data engineering, and analytics projects by Thomas Pequegnot.">
+  <section class="pt-20 pb-12">
+    <p data-reveal class="font-mono text-xs tracking-[0.2em] text-accent uppercase">Projects</p>
+    <h1 data-reveal class="mt-2 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Things I've built</h1>
+    <p data-reveal class="mt-4 max-w-2xl text-lg text-ink-300">
+      From generative AI agents to quantitative finance toolkits — a mix of ML, data engineering, and interactive
+      analytics.
+    </p>
+  </section>
+  <div class="grid gap-5 sm:grid-cols-2">
+    {projects.map((p) => <ProjectCard project={p} />)}
+  </div>
+</Base>

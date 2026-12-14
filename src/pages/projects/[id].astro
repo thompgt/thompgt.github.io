@@ -1,0 +1,70 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { id: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  next: CollectionEntry<'projects'>;
+}
+
+const { project, next } = Astro.props;
+const { title, summary, tags, repo, demo } = project.data;
+const { Content } = await render(project);
+---
+
+<Base title={title} description={summary}>
+  <article class="mx-auto max-w-3xl pt-16">
+    <a href="/projects" class="text-sm text-ink-500 transition hover:text-white">← All projects</a>
+
+    <header class="mt-8">
+      <h1 data-reveal class="text-4xl font-semibold tracking-tight text-white sm:text-5xl">{title}</h1>
+      <p data-reveal class="mt-4 text-lg text-ink-300">{summary}</p>
+      <ul data-reveal class="mt-6 flex flex-wrap gap-2">
+        {tags.map((t) => <li class="rounded-full border border-white/10 px-3 py-1 font-mono text-xs text-ink-300">{t}</li>)}
+      </ul>
+      {
+        (repo || demo) && (
+          <div data-reveal class="mt-6 flex gap-3">
+            {repo && (
+              <a href={repo} class="inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/5">
+                <Icon name="github" class="size-4" /> Code
+              </a>
+            )}
+            {demo && (
+              <a href={demo} class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-ink-950 transition hover:bg-accent">
+                Live demo <Icon name="arrow-up-right" class="size-4" />
+              </a>
+            )}
+          </div>
+        )
+      }
+    </header>
+
+    <div
+      data-reveal
+      class="prose prose-invert prose-lg mt-12 max-w-none prose-headings:tracking-tight prose-a:text-accent prose-li:marker:text-accent"
+    >
+      <Content />
+    </div>
+
+    <a
+      href={`/projects/${next.id}`}
+      class="card group mt-16 flex items-center justify-between p-6 hover:border-accent/40"
+    >
+      <div>
+        <p class="font-mono text-xs tracking-[0.2em] text-ink-500 uppercase">Next project</p>
+        <p class="mt-1 font-semibold text-white">{next.data.title}</p>
+      </div>
+      <Icon name="arrow-right" class="size-5 text-ink-500 transition group-hover:translate-x-1 group-hover:text-accent" />
+    </a>
+  </article>
+</Base>
