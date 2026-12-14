@@ -171,6 +171,26 @@ const focus = ['Machine Learning', 'AI Development', 'Data Engineering', 'Databa
           <Icon name="mail" class="size-4" />
           {site.email}
         </a>
+        {
+          site.resumePdf ? (
+            <a
+              href={site.resumePdf}
+              download
+              class="inline-flex items-center gap-2 rounded-xl bg-fg px-5 py-3 text-sm font-semibold text-cream transition hover:bg-accent"
+            >
+              <Icon name="file-pdf" class="size-4" /> Resume
+            </a>
+          ) : (
+            <span
+              role="link"
+              aria-disabled="true"
+              title="Resume PDF coming soon"
+              class="inline-flex cursor-not-allowed items-center gap-2 rounded-xl bg-fg px-5 py-3 text-sm font-semibold text-cream opacity-50 select-none"
+            >
+              <Icon name="file-pdf" class="size-4" /> Resume
+            </span>
+          )
+        }
         <a
           href={site.links.linkedin}
           class="inline-flex items-center gap-2 rounded-xl bg-fg px-5 py-3 text-sm font-semibold text-cream transition hover:bg-accent"
