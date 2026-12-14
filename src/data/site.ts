@@ -8,7 +8,7 @@ export const site = {
   avatar: '/images/profile.png',
   email: 'tp2191@nyu.edu',
   // Path to the résumé PDF in /public (e.g. '/resume.pdf'). Leave empty to show the button as inactive.
-  resumePdf: '',
+  resumePdf: '/resume.pdf',
   links: {
     github: 'https://github.com/thompgt',
     linkedin: 'https://www.linkedin.com/in/thomaspequegnot/',

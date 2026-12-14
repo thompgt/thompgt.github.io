@@ -6,31 +6,59 @@ interface Props {
   project: CollectionEntry<'projects'>;
 }
 const { project } = Astro.props;
-const { title, summary, tags } = project.data;
+const { title, summary, tags, cover } = project.data;
 ---
 
 <a
   href={`/projects/${project.id}`}
   data-reveal
-  class="card group relative flex h-full flex-col overflow-hidden p-6 hover:-translate-y-1 hover:border-accent/40 hover:bg-surface-hover"
+  class:list={[
+    'card group relative flex h-full flex-col overflow-hidden p-6 hover:-translate-y-1',
+    cover
+      ? 'min-h-80 border-transparent bg-[#14110e] hover:border-accent/60' : 'hover:border-accent/40 hover:bg-surface-hover',
+  ]}
 >
+  {
+    cover && (
+      <>
+        <img
+          src={cover}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          class="absolute inset-0 size-full object-cover object-[62%_center] grayscale transition duration-500 group-hover:scale-105 group-hover:grayscale-0 group-focus-visible:grayscale-0"
+        />
+        <div aria-hidden="true" class="absolute inset-0 bg-linear-to-b from-[#14110e]/90 via-[#14110e]/45 to-transparent" />
+      </>
+    )
+  }
   <div
     aria-hidden="true"
-    class="absolute inset-x-0 top-0 h-0.5 bg-accent opacity-0 transition group-hover:opacity-100"
+    class="absolute inset-x-0 top-0 z-10 h-0.5 bg-accent opacity-0 transition group-hover:opacity-100"
   >
   </div>
-  <div class="flex items-start justify-between gap-4">
-    <h3 class="text-lg font-semibold tracking-tight text-fg">{title}</h3>
+  <div class="relative flex items-start justify-between gap-4">
+    <h3 class:list={['text-lg font-semibold tracking-tight', cover ? 'text-cream' : 'text-fg']}>{title}</h3>
     <Icon
       name="arrow-up-right"
-      class="size-5 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+      class:list={[
+        'size-5 shrink-0 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5',
+        cover ? 'text-cream/70 group-hover:text-cream' : 'text-muted group-hover:text-accent',
+      ]}
     />
   </div>
-  <p class="mt-3 flex-1 text-sm leading-relaxed text-body">{summary}</p>
-  <ul class="mt-5 flex flex-wrap gap-2">
+  <p class:list={['relative mt-3 flex-1 text-sm leading-relaxed', cover ? 'text-cream/85' : 'text-body']}>{summary}</p>
+  <ul class="relative mt-5 flex flex-wrap gap-2">
     {
       tags.map((t) => (
-        <li class="rounded-full border border-fg/10 px-2.5 py-1 font-mono text-[11px] text-body">{t}</li>
+        <li
+          class:list={[
+            'rounded-full border px-2.5 py-1 font-mono text-[11px]',
+            cover ? 'border-cream/30 bg-[#14110e]/60 text-cream backdrop-blur-sm' : 'border-fg/10 text-body',
+          ]}
+        >
+          {t}
+        </li>
       ))
     }
   </ul>

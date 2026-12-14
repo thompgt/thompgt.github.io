@@ -1,0 +1,214 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  src: string;
+  downloadName: string;
+  title: string;
+}
+const { src, downloadName, title } = Astro.props;
+const btn =
+  'inline-flex h-9 items-center justify-center gap-2 rounded-lg px-3 text-sm font-semibold text-fg transition hover:bg-fg/10 disabled:opacity-40 disabled:hover:bg-transparent';
+---
+
+<pdf-viewer data-src={src} class="card block overflow-hidden p-0">
+  <div
+    class="flex flex-wrap items-center justify-between gap-2 border-b border-fg/10 bg-surface/80 px-3 py-2 backdrop-blur"
+    role="toolbar"
+    aria-label="Resume viewer controls"
+  >
+    <div class="flex items-center gap-1">
+      <button type="button" data-zoom-out class={btn} aria-label="Zoom out" title="Zoom out">
+        <span aria-hidden="true" class="text-lg leading-none">−</span>
+      </button>
+      <span data-zoom-label class="w-14 text-center font-mono text-xs text-muted tabular-nums" aria-live="polite">100%</span>
+      <button type="button" data-zoom-in class={btn} aria-label="Zoom in" title="Zoom in">
+        <span aria-hidden="true" class="text-lg leading-none">+</span>
+      </button>
+      <button type="button" data-fit class={`${btn} ml-1 font-mono text-xs`} title="Fit to width">Fit</button>
+    </div>
+    <div class="flex items-center gap-1">
+      <a href={src} target="_blank" rel="noopener" class={btn} title="Open in a new tab">
+        <Icon name="arrow-up-right" class="size-4" /><span class="hidden sm:inline">Open</span>
+      </a>
+      <a
+        href={src}
+        download={downloadName}
+        class="inline-flex h-9 items-center gap-2 rounded-lg bg-fg px-4 text-sm font-semibold text-cream transition hover:bg-accent"
+      >
+        <Icon name="download" class="size-4" /> Download
+      </a>
+    </div>
+  </div>
+
+  <div data-scroller class="overflow-x-auto bg-fg/5 p-3 sm:p-6">
+    <div data-pages class="flex flex-col items-start gap-4" aria-label={title}>
+      <p data-status class="w-full py-24 text-center text-sm text-muted">Loading resume…</p>
+    </div>
+  </div>
+  <noscript>
+    <p class="p-6 text-center text-sm text-body">
+      <a class="font-semibold text-accent underline" href={src}>Open the resume PDF</a>
+    </p>
+  </noscript>
+</pdf-viewer>
+
+<script>
+  import * as pdfjs from 'pdfjs-dist';
+  import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+  import 'pdfjs-dist/web/pdf_viewer.css';
+
+  pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+
+  const MIN = 0.5;
+  const MAX = 4;
+  const STEP = 1.25;
+
+  class PdfViewer extends HTMLElement {
+    private doc?: pdfjs.PDFDocumentProxy;
+    private scale = 1;
+    private fitMode = true;
+    private renderId = 0;
+    private tasks: { cancel(): void }[] = [];
+
+    async connectedCallback() {
+      const $ = <T extends Element>(sel: string) => this.querySelector(sel) as T;
+      const status = $<HTMLElement>('[data-status]');
+      $<HTMLButtonElement>('[data-zoom-in]').onclick = () => this.zoomTo(this.scale * STEP);
+      $<HTMLButtonElement>('[data-zoom-out]').onclick = () => this.zoomTo(this.scale / STEP);
+      $<HTMLButtonElement>('[data-fit]').onclick = () => {
+        this.fitMode = true;
+        this.render();
+      };
+
+      // Ctrl/⌘ + wheel (and trackpad pinch) zooms the document instead of the page.
+      $<HTMLElement>('[data-scroller]').addEventListener(
+        'wheel',
+        (e) => {
+          if (!e.ctrlKey && !e.metaKey) return;
+          e.preventDefault();
+          this.zoomTo(this.scale * (e.deltaY < 0 ? 1.1 : 1 / 1.1));
+        },
+        { passive: false },
+      );
+
+      let lastWidth = 0;
+      new ResizeObserver(([entry]) => {
+        const w = Math.round(entry.contentRect.width);
+        if (w !== lastWidth && this.fitMode && this.doc) this.render();
+        lastWidth = w;
+      }).observe($('[data-scroller]'));
+
+      try {
+        this.doc = await pdfjs.getDocument({ url: this.dataset.src! }).promise;
+        status.remove();
+        this.render();
+      } catch {
+        status.innerHTML = `Couldn’t display the PDF here. <a class="font-semibold text-accent underline" href="${this.dataset.src}">Open it directly</a>.`;
+      }
+    }
+
+    private zoomTo(next: number) {
+      this.fitMode = false;
+      this.scale = Math.min(MAX, Math.max(MIN, next));
+      this.render();
+    }
+
+    private async render() {
+      const doc = this.doc;
+      if (!doc) return;
+      const id = ++this.renderId;
+      this.tasks.forEach((t) => t.cancel());
+      this.tasks = [];
+
+      const scroller = this.querySelector('[data-scroller]') as HTMLElement;
+      const pagesEl = this.querySelector('[data-pages]') as HTMLElement;
+      const pad = parseFloat(getComputedStyle(scroller).paddingLeft) * 2;
+
+      if (this.fitMode) {
+        const first = await doc.getPage(1);
+        const base = first.getViewport({ scale: 1 }).width;
+        this.scale = Math.min(MAX, Math.max(MIN, (scroller.clientWidth - pad) / base));
+      }
+      this.updateControls();
+
+      const frag = document.createDocumentFragment();
+      const dpr = window.devicePixelRatio || 1;
+      for (let n = 1; n <= doc.numPages; n++) {
+        const page = await doc.getPage(n);
+        if (id !== this.renderId) return;
+        const viewport = page.getViewport({ scale: this.scale });
+
+        const wrap = document.createElement('div');
+        wrap.className = 'relative mx-auto shrink-0 bg-white shadow-lg ring-1 ring-fg/10';
+        wrap.style.width = `${viewport.width}px`;
+        wrap.style.height = `${viewport.height}px`;
+        wrap.style.setProperty('--scale-factor', String(viewport.scale));
+        wrap.style.setProperty('--total-scale-factor', String(viewport.scale));
+        wrap.style.setProperty('--user-unit', '1');
+
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.floor(viewport.width * dpr);
+        canvas.height = Math.floor(viewport.height * dpr);
+        canvas.className = 'block size-full';
+        canvas.setAttribute('aria-hidden', 'true');
+        wrap.append(canvas);
+
+        const renderTask = page.render({
+          canvas,
+          viewport,
+          transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : undefined,
+        });
+        this.tasks.push(renderTask);
+        renderTask.promise.catch(() => {}); // a newer zoom level cancelled this one
+
+        // Selectable / searchable text on top of the canvas.
+        const textEl = document.createElement('div');
+        textEl.className = 'textLayer';
+        wrap.append(textEl);
+        const textLayer = new pdfjs.TextLayer({
+          textContentSource: page.streamTextContent(),
+          container: textEl,
+          viewport,
+        });
+        this.tasks.push(textLayer);
+
+        // Keep the PDF's own links (email, LinkedIn, GitHub) clickable.
+        for (const a of await page.getAnnotations()) {
+          if (a.subtype !== 'Link' || !a.url) continue;
+          const [x1, y1] = viewport.convertToViewportPoint(a.rect[0], a.rect[1]);
+          const [x2, y2] = viewport.convertToViewportPoint(a.rect[2], a.rect[3]);
+          const link = document.createElement('a');
+          link.href = a.url;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          link.className = 'absolute z-10 rounded-sm hover:bg-accent/15';
+          link.setAttribute('aria-label', a.url.replace(/^mailto:/, ''));
+          Object.assign(link.style, {
+            left: `${Math.min(x1, x2)}px`,
+            top: `${Math.min(y1, y2)}px`,
+            width: `${Math.abs(x2 - x1)}px`,
+            height: `${Math.abs(y2 - y1)}px`,
+          });
+          wrap.append(link);
+        }
+
+        frag.append(wrap);
+        try {
+          await Promise.all([renderTask.promise, textLayer.render()]);
+        } catch {
+          return; // cancelled by a newer render
+        }
+      }
+      if (id === this.renderId) pagesEl.replaceChildren(frag);
+    }
+
+    private updateControls() {
+      (this.querySelector('[data-zoom-label]') as HTMLElement).textContent = `${Math.round(this.scale * 100)}%`;
+      (this.querySelector('[data-zoom-in]') as HTMLButtonElement).disabled = this.scale >= MAX - 1e-6;
+      (this.querySelector('[data-zoom-out]') as HTMLButtonElement).disabled = this.scale <= MIN + 1e-6;
+    }
+  }
+
+  customElements.define('pdf-viewer', PdfViewer);
+</script>

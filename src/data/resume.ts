@@ -2,6 +2,9 @@ export type Role = {
   company: string;
   title: string;
   dates: string;
+  /** One line shown on the collapsed home-page card. Defaults to the first point. */
+  summary?: string;
+  /** Bullets; wrap text in **double asterisks** to bold it. */
   points: string[];
 };
 
@@ -15,43 +18,63 @@ export const education = {
 export const experience: Role[] = [
   {
     company: 'Nomura Securities',
-    title: 'Software Developer Intern',
+    title: 'Software Engineer',
+    dates: 'Jul 2026 – Present',
+    summary: 'Working on AI development and governance for Nomura’s Market Risk Technology team.',
+    points: [],
+  },
+  {
+    company: 'Nomura Securities',
+    title: 'Software Engineering Intern',
     dates: 'Jun 2024 – Aug 2025',
+    summary:
+      'Two-time summer intern automating how reflections are built on Nomura’s Dremio lakehouse platform.',
     points: [
-      'Designed a clustering-based reflection strategy within data lakehouse architecture, improving query execution times by 200%.',
-      'Implemented unsupervised learning algorithms such as DBSCAN, KMeans, and Agglomerative clustering to group SQL query metadata and generate 7 optimized Apache Iceberg reflections, improving query performance and resource efficiency.',
-      'Built an automated pipeline with a dedicated stage for difference-in-differences (DID) testing using Dremio’s workload tool.',
-      'Deployed containerized machine learning pipelines using Kubernetes and Helm charts, enabling scalable orchestration.',
+      'Designed a clustering-based reflection strategy within **Dremio**’s lakehouse architecture, improving query execution times by **200%**.',
+      'Used clustering algorithms to group **SQL** query metadata and generate **7** optimized **Apache Iceberg** reflections, deploying the pipeline via **Helm** charts on a Kubernetes cluster to keep reflections aligned with evolving query patterns.',
+      'Built an automated pipeline with a dedicated stage for difference-in-differences (DID) testing using **Dremio**’s workload tool.',
+      'Streamlined model development with **MLflow** to track experiments, log feature importance, and tune hyperparameters.',
+      'Architected a continuous learning loop that monitored cluster decay against incoming lakehouse workloads, flagging when reflections needed regenerating.',
     ],
   },
   {
     company: 'Biokind Analytics',
-    title: 'Director of Data Science',
+    title: 'NYU Chapter Director (President)',
     dates: 'Feb 2024 – Present',
+    summary: 'Led student teams at NYU building data products for healthcare nonprofits.',
     points: [
-      'Led a team of 5 data scientists in a high-impact project for Alliance NYC, developing scalable ETL workflows to support multi-level automation, streamlining data ingestion and transformation across nested program layers for consistent downstream analytics.',
-      'Built a data-driven report for Damon Runyon Cancer Research Foundation to assess the effectiveness of Damon Runyon’s cancer research funding, using SCOPUS API and Pandas.',
-      'Developed over 10 data visualizations using Seaborn to illustrate the demographic breakdown of Damon Runyon’s applicants.',
+      'Managed **10** tech leads and PMs across **2** semesters, organizing monthly client meetings to deliver custom data solutions.',
+      'Oversaw projects ranging from cleaning up a cloud CRM database to building heatmaps of donor data and clustering survey data.',
+      'Served as tech lead on a cleanup of an **EveryAction** cloud CRM, building workflows to automate data deduplication and visual dashboards of the client’s demographics.',
+      'Provided architectural guidance on a clustering workflow for Riverkeeper, consolidating the raw data layer and normalized analytics warehouse into a single **Neon** serverless database to eliminate ETL overhead, orchestrated with **Modal** volumes for persistence.',
+      'Led a team of **5** data scientists for Alliance NYC, developing scalable ETL workflows to automate master client spreadsheets, delivered as a full-stack desktop application built with **Electron.js** for cross-platform deployment.',
+      'Built demographic visualizations for the Damon Runyon Cancer Research Foundation and supported an ROI project using the **SCOPUS API** to measure applicants’ research success, helping the foundation gauge how well its funding is used.',
     ],
   },
   {
     company: 'NYU Motorsports',
-    title: 'Lead Operations Product Manager',
+    title: 'Director of Operations',
     dates: 'Sep 2023 – May 2025',
+    summary:
+      'Led the NYU Motorsports operations team, building a culture of unity and collaboration across every corner of the club.',
     points: [
-      'Executed A/B testing to evaluate the effectiveness of various marketing strategies, achieving a historic $50,000+ in fundraising.',
-      'Personally secured over 30 partnerships with firms including Perplexity, Monster Energy, and Sigmatex totaling over $30,000.',
-      'Designed over 10 dashboards with Power BI, providing valuable insights into team demographics and budget allocation.',
+      'Led the operations division spanning marketing, business, and media, managing **3** subteam leads and **20+** members to win sponsors, streamline day-to-day operations, and deliver a compelling business pitch.',
+      'Achieved a historic **$50,000+** fundraising result by leading the finance, business, and media teams with an effective marketing strategy.',
+      'Personally secured over **50** partnerships with firms including **Perplexity**, **Monster Energy**, and Sigmatex, totaling over **$30,000**.',
+      'Joined frequent calls alongside teammates with representatives from real corporations, negotiating deals that brought in cash and in-kind assets of lasting value to the team.',
+      'Designed over **10** **Power BI** dashboards giving insight into team demographics and budget allocation, driving a **20%** increase in data-driven decision-making and a **10%** improvement in budget utilization.',
+      'Executed **A/B testing** across marketing strategies to refine outreach messaging and cold-calling approaches.',
     ],
   },
   {
     company: 'GBCS Group',
     title: 'Research Intern',
     dates: 'May 2023 – Aug 2023',
+    summary: 'Conducted market research and built reports for GBCS’s GSE and GHG emissions projects.',
     points: [
       'Evaluated industry trends, best practices, and cutting-edge technologies to inform data-driven fleet management strategies.',
-      'Researched sources of GHG emissions in aviation and land sectors across entire life cycles, covering over 200 diverse assets.',
-      'Conducted thorough market research and analysis on over 50 prospective GSE assets and wrote detailed reports for each asset.',
+      'Researched sources of GHG emissions in aviation and land sectors across entire life cycles, covering over **200** diverse assets.',
+      'Conducted thorough market research and analysis on over **50** prospective GSE assets and wrote detailed reports for each asset.',
     ],
   },
 ];

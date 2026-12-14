@@ -1,0 +1,165 @@
+---
+import type { Role } from '../data/resume';
+import { plain, rich } from '../lib/rich';
+
+interface Props {
+  role: Role;
+  index: number;
+}
+
+const { role, index } = Astro.props;
+const summary = role.summary ?? (role.points[0] ? plain(role.points[0]) : '');
+const expandable = role.points.length > 0;
+const bodyId = `xp-body-${index}`;
+---
+
+<li data-reveal class="xp relative" data-open="false">
+  <span class="xp-dot absolute top-6 -left-[29px] size-2.5 rounded-full bg-accent ring-4 ring-cream"></span>
+  <div class:list={['xp-card card p-5 hover:border-fg/15', expandable && 'cursor-pointer']}>
+    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      <h3 class="font-semibold text-fg">
+        {
+          expandable ? (
+            <button
+              type="button"
+              class="xp-toggle text-left after:absolute after:inset-0 after:content-['']"
+              aria-expanded="false"
+              aria-controls={bodyId}
+            >
+              {role.title} <span class="text-muted">·</span> <span class="text-accent">{role.company}</span>
+            </button>
+          ) : (
+            <>
+              {role.title}{' '}<span class="text-muted">·</span>{' '}<span class="text-accent">{role.company}</span>
+            </>
+          )
+        }
+      </h3>
+      <span class="flex items-center gap-3 font-mono text-xs text-muted">
+        {role.dates}
+        {
+          expandable && (
+            <span class="xp-icon grid size-6 place-items-center rounded-full border border-fg/15 text-fg" aria-hidden="true">
+              <svg viewBox="0 0 16 16" class="size-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M8 3v10M3 8h10" />
+              </svg>
+            </span>
+          )
+        }
+      </span>
+    </div>
+    {summary && <p class="xp-summary mt-2 text-sm leading-relaxed text-body">{summary}</p>}
+    {
+      expandable && (
+        <div id={bodyId} class="xp-body" inert>
+          <div class="overflow-hidden">
+            <ul class="mt-5 space-y-3 border-t border-fg/10 pt-5">
+              {role.points.map((pt, i) => (
+                <li class="xp-point flex gap-3 text-base leading-relaxed text-body" style={`--i:${i}`}>
+                  <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
+                  <span set:html={rich(pt)} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )
+    }
+  </div>
+</li>
+
+<style>
+  .xp-card {
+    position: relative;
+  }
+  .xp-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .xp[data-open='true'] .xp-body {
+    grid-template-rows: 1fr;
+  }
+  .xp[data-open='true'] .xp-card {
+    border-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+    box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--color-fg) 45%, transparent);
+  }
+  .xp-icon {
+    transition:
+      transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+      background-color 0.3s,
+      color 0.3s;
+  }
+  .xp[data-open='true'] .xp-icon {
+    transform: rotate(135deg);
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-surface);
+  }
+  .xp-point {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  .xp[data-open='true'] .xp-point {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.4s ease,
+      transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: calc(0.12s + var(--i) * 0.07s);
+  }
+  .xp-dot {
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .xp[data-open='true'] .xp-dot {
+    transform: scale(1.6);
+    animation: xp-ping 0.9s ease-out;
+  }
+  @keyframes xp-ping {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 55%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 12px transparent;
+    }
+  }
+  .xp[data-open='true'] .xp-card {
+    animation: xp-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes xp-pop {
+    0% {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.012);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .xp-body,
+    .xp-icon,
+    .xp-dot,
+    .xp[data-open='true'] .xp-point {
+      transition: none;
+    }
+    .xp[data-open='true'] .xp-card,
+    .xp[data-open='true'] .xp-dot {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.xp').forEach((item) => {
+    const toggle = item.querySelector<HTMLButtonElement>('.xp-toggle');
+    if (!toggle) return;
+    toggle.addEventListener('click', () => {
+      const open = item.dataset.open !== 'true';
+      item.dataset.open = String(open);
+      toggle.setAttribute('aria-expanded', String(open));
+      item.querySelector('.xp-body')?.toggleAttribute('inert', !open);
+    });
+  });
+</script>

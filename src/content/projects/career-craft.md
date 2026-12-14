@@ -2,7 +2,7 @@
 title: Career Craft
 summary: An MCP agent that parses resumes, recommends jobs, and generates tailored cover letters using generative AI.
 tags: [NLP, Generative AI, MCP, Semantic Search]
-order: 1
+order: 2
 featured: true
 ---
 
