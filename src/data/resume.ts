@@ -15,6 +15,12 @@ export const education = {
 export const experience: Role[] = [
   {
     company: 'Nomura Securities',
+    title: 'Software Engineer',
+    dates: 'Jul 2026 – Present',
+    points: [],
+  },
+  {
+    company: 'Nomura Securities',
     title: 'Software Developer Intern',
     dates: 'Jun 2024 – Aug 2025',
     points: [
@@ -26,7 +32,7 @@ export const experience: Role[] = [
   },
   {
     company: 'Biokind Analytics',
-    title: 'Director of Data Science',
+    title: 'NYU Chapter Director (President)',
     dates: 'Feb 2024 – Present',
     points: [
       'Led a team of 5 data scientists in a high-impact project for Alliance NYC, developing scalable ETL workflows to support multi-level automation, streamlining data ingestion and transformation across nested program layers for consistent downstream analytics.',
@@ -36,7 +42,7 @@ export const experience: Role[] = [
   },
   {
     company: 'NYU Motorsports',
-    title: 'Lead Operations Product Manager',
+    title: 'Director of Operations',
     dates: 'Sep 2023 – May 2025',
     points: [
       'Executed A/B testing to evaluate the effectiveness of various marketing strategies, achieving a historic $50,000+ in fundraising.',

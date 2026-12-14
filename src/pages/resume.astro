@@ -52,14 +52,16 @@ import { coursework, education, experience, resumeProjects, skills, type Role } 
                 <span class="font-mono text-xs text-muted">{role.dates}</span>
               </div>
               <p class="text-sm text-accent">{role.title}</p>
-              <ul class="mt-4 space-y-2 text-sm leading-relaxed text-body">
-                {role.points.map((pt) => (
-                  <li class="flex gap-3">
-                    <span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent/70" />
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
+              {role.points.length > 0 && (
+                <ul class="mt-4 space-y-2 text-sm leading-relaxed text-body">
+                  {role.points.map((pt) => (
+                    <li class="flex gap-3">
+                      <span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent/70" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           ))}
         </div>

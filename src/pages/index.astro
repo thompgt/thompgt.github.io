@@ -113,21 +113,6 @@ const focus = ['Machine Learning', 'AI Development', 'Data Engineering', 'Databa
     <TechStack />
   </section>
 
-  <!-- Featured projects -->
-  <section class="py-16">
-    <SectionHeading eyebrow="Selected work" title="Featured projects" />
-    <div class="grid gap-5 md:grid-cols-3">
-      {featured.map((p) => <ProjectCard project={p} />)}
-    </div>
-    <a
-      href="/projects"
-      data-reveal
-      class="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-fg"
-    >
-      All projects <Icon name="arrow-right" class="size-4 transition group-hover:translate-x-0.5" />
-    </a>
-  </section>
-
   <!-- Experience -->
   <section class="py-16">
     <SectionHeading eyebrow="Experience" title="Where I've worked" />
@@ -143,7 +128,7 @@ const focus = ['Machine Learning', 'AI Development', 'Data Engineering', 'Databa
                 </h3>
                 <span class="font-mono text-xs text-muted">{role.dates}</span>
               </div>
-              <p class="mt-2 text-sm leading-relaxed text-body">{role.points[0]}</p>
+              {role.points[0] && <p class="mt-2 text-sm leading-relaxed text-body">{role.points[0]}</p>}
             </div>
           </li>
         ))
@@ -151,6 +136,21 @@ const focus = ['Machine Learning', 'AI Development', 'Data Engineering', 'Databa
     </ol>
     <a href="/resume" data-reveal class="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-fg">
       Full resume <Icon name="arrow-right" class="size-4 transition group-hover:translate-x-0.5" />
+    </a>
+  </section>
+
+  <!-- Featured projects -->
+  <section class="py-16">
+    <SectionHeading eyebrow="Selected work" title="Featured projects" />
+    <div class="grid gap-5 md:grid-cols-3">
+      {featured.map((p) => <ProjectCard project={p} />)}
+    </div>
+    <a
+      href="/projects"
+      data-reveal
+      class="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-fg"
+    >
+      All projects <Icon name="arrow-right" class="size-4 transition group-hover:translate-x-0.5" />
     </a>
   </section>
 
