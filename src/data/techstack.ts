@@ -42,7 +42,13 @@ export const techStack: Stack[] = [
       { name: 'Scikit-learn', blurb: 'Classical ML pipelines', logos: [dev('scikitlearn'), si('scikitlearn')] },
       { name: 'LangChain', blurb: 'LLM application chains', logos: [si('langchain'), dev('langchain')] },
       { name: 'Claude Code', blurb: 'Agentic coding workflows', logos: [si('claude'), si('anthropic')] },
+      { name: 'MLflow', blurb: 'Experiment tracking & model registry', logos: [si('mlflow')] },
       { name: 'RAG', blurb: 'Retrieval-augmented generation', logos: [], glyph: 'rag' },
+      {
+        name: 'statsmodels',
+        blurb: 'Statistical modelling & tests',
+        logos: ['https://www.statsmodels.org/stable/_static/statsmodels-logo-v2-no-text.svg', 'https://github.com/statsmodels.png?size=96'],
+      },
       { name: 'MCP', blurb: 'Model Context Protocol servers', logos: [si('modelcontextprotocol')] },
     ],
   },
@@ -72,7 +78,7 @@ export const techStack: Stack[] = [
   },
   {
     id: 'backend',
-    label: 'Backend & APIs',
+    label: 'Backend',
     tools: [
       { name: 'FastAPI', blurb: 'Typed Python APIs', logos: [dev('fastapi'), si('fastapi')] },
       { name: 'Node.js', blurb: 'JavaScript on the server', logos: [dev('nodejs'), si('nodedotjs')] },
