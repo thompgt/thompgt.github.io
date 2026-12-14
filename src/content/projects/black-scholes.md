@@ -3,7 +3,7 @@ title: Black-Scholes Option Pricer
 summary: Prices European calls and puts with the Black-Scholes model, computes the Greeks, and charts payoff and profit as you move the inputs.
 tags: [Python, Quantitative Finance, JavaScript, SQLAlchemy]
 order: 1
-featured: true
+featured: false
 repo: https://github.com/thompgt/black-scholes
 cover: /images/projects/black-scholes-cover.jpg
 highlights:
