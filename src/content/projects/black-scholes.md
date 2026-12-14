@@ -5,10 +5,7 @@ tags: [Python, Quantitative Finance, JavaScript, SQLAlchemy]
 order: 1
 featured: true
 repo: https://github.com/thompgt/black-scholes
-cover: /images/projects/nyse-trading-floor-1963.jpg
-coverCredit:
-  text: 'Card photo: New York Stock Exchange trading floor, 1963, by Thomas J. O''Halloran (U.S. News & World Report), public domain via the Library of Congress'
-  url: https://commons.wikimedia.org/wiki/File:NY_stock_exchange_traders_floor_LC-U9-10548-6.jpg
+cover: /images/projects/black-scholes-cover.jpg
 highlights:
   - Prices European calls and puts in closed form and computes all five Greeks (delta, gamma, vega, theta, rho) with **NumPy** and **SciPy**, behind a typed **FastAPI** + **Pydantic v2** API.
   - Pulls the live 10-year Treasury yield (^TNX) from **yfinance** as the risk-free rate, falling back to a fixed rate when the feed is unavailable.
