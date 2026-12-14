@@ -2,6 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
+import { rich } from '../../lib/rich';
 
 export async function getStaticPaths() {
   const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -17,7 +18,9 @@ interface Props {
 }
 
 const { project, next } = Astro.props;
-const { title, summary, tags, repo, demo } = project.data;
+const { title, summary, tags, repo, demo, highlights, screenshots, stack, stackLayers, coverCredit } = project.data;
+/** Projects with highlights use the Markdown body as their summary, so the short card blurb is skipped. */
+const detailed = Boolean(highlights?.length);
 const { Content } = await render(project);
 ---
 
@@ -27,7 +30,7 @@ const { Content } = await render(project);
 
     <header class="mt-8">
       <h1 data-reveal class="text-4xl font-semibold tracking-tight text-fg sm:text-5xl">{title}</h1>
-      <p data-reveal class="mt-4 text-lg text-body">{summary}</p>
+      {!detailed && <p data-reveal class="mt-4 text-lg text-body">{summary}</p>}
       <ul data-reveal class="mt-6 flex flex-wrap gap-2">
         {tags.map((t) => <li class="rounded-full border border-fg/10 px-3 py-1 font-mono text-xs text-body">{t}</li>)}
       </ul>
@@ -55,6 +58,96 @@ const { Content } = await render(project);
     >
       <Content />
     </div>
+
+    {
+      highlights && highlights.length > 0 && (
+        <ul data-reveal class="mt-8 space-y-3">
+          {highlights.map((h) => (
+            <li class="flex gap-3 text-base leading-relaxed text-body">
+              <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
+              <span set:html={rich(h)} />
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      screenshots && screenshots.length > 0 && (
+        <section class="mt-14">
+          <h2 data-reveal class="font-mono text-xs tracking-[0.2em] text-muted uppercase">Screenshots</h2>
+          <div class="mt-5 space-y-8">
+            {screenshots.map((s) => (
+              <figure data-reveal>
+                <a href={s.src} target="_blank" rel="noopener" class="block overflow-hidden rounded-xl border border-fg/10 bg-white shadow-sm transition hover:shadow-md">
+                  <img src={s.src} alt={s.alt} loading="lazy" decoding="async" class="block w-full" />
+                </a>
+                {s.caption && <figcaption class="mt-2 text-sm text-muted">{s.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      stack && stack.length > 0 && (
+        <section class="mt-14">
+          <h2 data-reveal class="font-mono text-xs tracking-[0.2em] text-muted uppercase">Tech stack</h2>
+          <ul data-reveal class="mt-5 flex flex-wrap gap-2">
+            {stack.map((b) => (
+              <li
+                class="inline-flex items-center gap-2 rounded-md px-3 py-1.5 font-mono text-[11px] font-bold tracking-wider uppercase"
+                style={`background:${b.color};color:${b.dark ? '#000' : '#fff'}`}
+              >
+                {b.logo && (
+                  <img
+                    src={`https://cdn.simpleicons.org/${b.logo}/${b.dark ? '000000' : 'ffffff'}`}
+                    alt=""
+                    width="14"
+                    height="14"
+                    loading="lazy"
+                    class="size-3.5"
+                    onerror="this.remove()"
+                  />
+                )}
+                {b.name}
+              </li>
+            ))}
+          </ul>
+          {stackLayers && stackLayers.length > 0 && (
+            <div data-reveal class="card mt-6 overflow-hidden p-0">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-fg/5 font-mono text-xs tracking-wider text-muted uppercase">
+                  <tr>
+                    <th class="px-4 py-3 font-medium">Layer</th>
+                    <th class="px-4 py-3 font-medium">Tools</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-fg/10">
+                  {stackLayers.map((r) => (
+                    <tr>
+                      <td class="px-4 py-3 align-top font-semibold whitespace-nowrap text-fg">{r.layer}</td>
+                      <td class="px-4 py-3 leading-relaxed text-body">{r.tools}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+      )
+    }
+
+    {
+      coverCredit && (
+        <p class="mt-10 text-xs text-muted">
+          <a href={coverCredit.url} target="_blank" rel="noopener" class="underline decoration-fg/20 underline-offset-2 hover:text-fg">
+            {coverCredit.text}
+          </a>
+        </p>
+      )
+    }
 
     <a
       href={`/projects/${next.id}`}

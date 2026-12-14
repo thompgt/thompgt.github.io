@@ -35,6 +35,9 @@ phone number first, since the file is public.
 
 To add a project, copy any file in `src/content/projects/`, edit the front matter
 (`title`, `summary`, `tags`, `order`, optional `repo` / `demo` links) and the body.
+Optional fields build a richer page (see `f1-points-calculator.md`): `highlights` (bullets),
+`screenshots`, `stack` (README-style badges), `stackLayers` (layer / tools table), and
+`cover` + `coverCredit` for a photo behind the project card.
 
 ## Deploying
 
