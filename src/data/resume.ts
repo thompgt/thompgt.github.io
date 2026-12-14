@@ -128,4 +128,7 @@ export const interests = [
   { emoji: '🏀', label: 'Basketball' },
   { emoji: '🎬', label: 'Movies' },
   { emoji: '🍜', label: 'Food' },
+  { emoji: '⚽', label: 'Football' },
+  { emoji: '🌍', label: 'Travelling' },
+  { emoji: '🏃', label: 'Running' },
 ];
