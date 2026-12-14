@@ -37,10 +37,14 @@ export const experience: Role[] = [
     company: 'Biokind Analytics',
     title: 'NYU Chapter Director (President)',
     dates: 'Feb 2024 – Present',
+    summary: 'Led student teams at NYU building data products for healthcare nonprofits.',
     points: [
-      'Led a team of 5 data scientists in a high-impact project for Alliance NYC, developing scalable ETL workflows to support multi-level automation, streamlining data ingestion and transformation across nested program layers for consistent downstream analytics.',
-      'Built a data-driven report for Damon Runyon Cancer Research Foundation to assess the effectiveness of Damon Runyon’s cancer research funding, using SCOPUS API and Pandas.',
-      'Developed over 10 data visualizations using Seaborn to illustrate the demographic breakdown of Damon Runyon’s applicants.',
+      'Managed **10** tech leads and PMs across **2** semesters, organizing monthly client meetings to deliver custom data solutions.',
+      'Oversaw projects ranging from cleaning up a cloud CRM database to building heatmaps of donor data and clustering survey data.',
+      'Served as tech lead on a cleanup of an **EveryAction** cloud CRM, building workflows to automate data deduplication and visual dashboards of the client’s demographics.',
+      'Provided architectural guidance on a clustering workflow for Riverkeeper, consolidating the raw data layer and normalized analytics warehouse into a single **Neon** serverless database to eliminate ETL overhead, orchestrated with **Modal** volumes for persistence.',
+      'Led a team of **5** data scientists for Alliance NYC, developing scalable ETL workflows to automate master client spreadsheets, delivered as a full-stack desktop application built with **Electron.js** for cross-platform deployment.',
+      'Built demographic visualizations for the Damon Runyon Cancer Research Foundation and supported an ROI project using the **SCOPUS API** to measure applicants’ research success, helping the foundation gauge how well its funding is used.',
     ],
   },
   {
