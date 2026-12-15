@@ -61,6 +61,7 @@ export const techStack: Stack[] = [
       { name: 'Apache Iceberg', blurb: 'Open table format', logos: ['https://iceberg.apache.org/assets/images/favicon-96x96.png'] },
       { name: 'NumPy', blurb: 'Fast numerical arrays', logos: [dev('numpy'), si('numpy')] },
       { name: 'Pandas', blurb: 'Dataframe wrangling', logos: [dev('pandas'), si('pandas')] },
+      { name: 'dbt', blurb: 'SQL transformations & data tests', logos: ['https://github.com/dbt-labs.png?size=96'] },
       {
         name: 'Dask',
         blurb: 'Parallel & out-of-core computing',
@@ -77,6 +78,7 @@ export const techStack: Stack[] = [
       { name: 'DuckDB', blurb: 'In-process analytics', logos: [si('duckdb'), dev('duckdb')] },
       { name: 'Dremio', blurb: 'Lakehouse query engine', logos: ['https://www.dremio.com/apple-touch-icon.png', 'https://github.com/dremio.png?size=96'], glyph: 'database' },
       { name: 'PostgreSQL', blurb: 'Relational workhorse', logos: [dev('postgresql'), si('postgresql')] },
+      { name: 'PostGIS', blurb: 'Spatial SQL in Postgres', logos: ['https://github.com/postgis.png?size=96'], glyph: 'database' },
       { name: 'Amazon S3', blurb: 'Cloud object storage', logos: [si('amazons3'), dev('amazonwebservices')] },
       { name: 'Neon', blurb: 'Serverless Postgres', logos: [si('neon')], glyph: 'database' },
       { name: 'Redis', blurb: 'In-memory caching', logos: [dev('redis'), si('redis')] },
