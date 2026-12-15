@@ -127,7 +127,7 @@ export const skills: { category: string; items: string[] }[] = [
   },
   {
     category: 'DevOps',
-    items: ['Git', 'Docker', 'Kubernetes', 'Helm Charts', 'Jira', 'Confluence', 'MLflow'],
+    items: ['Git', 'Docker', 'Kubernetes', 'Helm Charts', 'Grafana', 'Jira', 'Confluence', 'MLflow'],
   },
 ];
 

@@ -109,6 +109,7 @@ export const techStack: Stack[] = [
       { name: 'Jenkins', blurb: 'Build automation', logos: [dev('jenkins'), si('jenkins')] },
       { name: 'Maven', blurb: 'Java builds & dependencies', logos: [dev('maven'), si('apachemaven')] },
       { name: 'Prometheus', blurb: 'Metrics & monitoring', logos: [dev('prometheus'), si('prometheus')] },
+      { name: 'Grafana', blurb: 'Dashboards & observability', logos: [dev('grafana'), si('grafana')] },
     ],
   },
 ];
