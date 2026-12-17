@@ -4,7 +4,7 @@ summary: A medallion lakehouse that lands IMDb, MovieLens, TMDB and IMDb review 
 tags: [ActivePivot, dbt, Medallion Architecture, Data Engineering]
 order: 0.2
 featured: true
-repo: https://github.com/thompgt/IMDb_Sentiment_Analyzer/tree/feat/atoti-cube
+repo: https://github.com/thompgt/IMDb_Sentiment_Analyzer
 cover: /images/projects/movies-clapperboard-2008.jpg
 coverCredit:
   text: 'Card photo: a clapperboard on the set of an O2 commercial, September 2008, by Mattbr, CC BY 2.0'
