@@ -1,7 +1,7 @@
 ---
 title: Sith Holocron
 summary: A retrieval-augmented chat app that answers Star Wars questions in the voice of Darth Vader, Emperor Palpatine or a Sith Lord, grounded in a linked lore knowledge base and measured with a retrieval eval suite.
-tags: [LangChain, Obsidian, RAG, AI Agents, LLM Evals]
+tags: [LangChain, Obsidian, RAG (FAISS), AI Agents, LLM Evals, TypeScript]
 order: 0.4
 repo: https://github.com/thompgt/Sith_Holocron
 cover: /images/projects/sith-holocron-emperor-vader.jpg

@@ -1,7 +1,7 @@
 ---
 title: Football Transfer Fairness Audit
 summary: Audits a model that predicts football transfer fees to see whether its errors fall evenly across where players come from, and finds that the joins feeding it are where the bias starts.
-tags: [SHAP, Responsible AI, scikit-learn, Jupyter, Counterfactual Fairness]
+tags: [SHAP, Responsible AI, Fairness, Jupyter, Machine Learning, Conformal Prediction, LIME, Counterfactual Fairness]
 order: 0.25
 featured: true
 repo: https://github.com/thompgt/football-transfer-audit
