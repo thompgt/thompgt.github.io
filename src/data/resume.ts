@@ -123,11 +123,11 @@ export const skills: { category: string; items: string[] }[] = [
   },
   {
     category: 'Data',
-    items: ['Dremio', 'Apache Iceberg', 'SQLite', 'DuckDB', 'MongoDB', 'PostgreSQL', 'Redis'],
+    items: ['Dremio', 'Apache Iceberg', 'SQLite', 'DuckDB', 'MongoDB', 'PostgreSQL', 'PostGIS', 'dbt', 'Redis'],
   },
   {
     category: 'DevOps',
-    items: ['Git', 'Docker', 'Kubernetes', 'Helm Charts', 'Jira', 'Confluence', 'MLflow'],
+    items: ['Git', 'Docker', 'Kubernetes', 'Helm Charts', 'Grafana', 'Jira', 'Confluence', 'MLflow'],
   },
 ];
 

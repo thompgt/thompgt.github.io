@@ -1,7 +1,7 @@
 ---
 title: Career Craft
 summary: An MCP agent that parses resumes, recommends jobs, and generates tailored cover letters using generative AI.
-tags: [NLP, Generative AI, MCP, Semantic Search]
+tags: [MCP, MongoDB, Ollama, Pydantic, Redis]
 order: -1
 featured: true
 repo: https://github.com/thompgt/job-mcp-agent
@@ -9,11 +9,20 @@ cover: /images/projects/career-craft-job-fair-1965.jpg
 coverCredit:
   text: 'Card photo: City of Seattle job booth at a career fair, circa 1965, by Seattle Municipal Archives, CC BY 4.0'
   url: https://commons.wikimedia.org/wiki/File:City_of_Seattle_job_booth_at_career_fair,_circa_1965.jpg
+highlights:
+  - 'Built the v1 data layer on **MongoDB** (Atlas or local): a populate_mongodb **MCP tool** writes every fetched posting under a **SHA-256** hash of its canonical JSON. A **unique index** on that hash and **$setOnInsert upserts** make repeated ingests idempotent, and each run reports how many postings were new and how many were already stored. **mongomock** keeps the tool working in tests and offline.'
+  - 'Used **MongoDB** for more than job storage in v1: a **job queue** with an atomic counter (find_one_and_update with $inc) and a fallback chain from **MongoDB** to **Redis** to in-memory, plus **web session persistence** keyed by a unique session_id index. Each falls back cleanly when the database is unreachable.'
+  - 'Moved storage to **SQLite** in v2 after finding that the jobs collection was only ever a {source_hash, payload} key-value store. Running a database server just to try the tool was a cost with nothing in return, so the v2 store is one local file, written from **anyio** worker threads, with **Pydantic v2** models at the boundary.'
+  - 'Exposed the pipeline as a **FastMCP** server with **7 tools, 7 resources and 3 prompts** over **stdio** and **streamable HTTP**, so Claude Desktop, Claude Code or Cursor can drive the whole loop (parse, rank, explain, draft). Failures are raised as ToolError so the host model never mistakes an error for a result, and a capabilities resource stops it from offering features the install cannot perform.'
+  - 'Parsed resumes **entirely on the user''s machine**: **PyMuPDF** finds sections from layout and font sizes, with **python-docx** for Word files, optional **spaCy** name detection and **Tesseract OCR** for scanned PDFs. The only outbound request is the job search itself, which sends a query string and nothing from the resume.'
+  - 'Ranked jobs with a hand-written **TF-IDF** cosine scorer, optionally replaced by **sentence-transformers** embeddings, with seniority and degree filters. Every match lists both the skills the posting asks for that the resume has and the ones it never mentions, so the score comes with a reason.'
+  - 'Drafted cover letters with a local **Ollama** model, or, when none is available, returned a **grounded brief** (themes, evidence, company hooks, paragraph plan) for the host model to write from, so every claim traces back to the resume. Backed by **268 pytest tests** at 82% coverage, **mypy --strict** and CI on Linux, macOS and Windows.'
 stack:
   - { name: Python 3.10–3.13, color: '#3776AB', logo: python }
   - { name: FastMCP, color: '#0F172A' }
   - { name: Pydantic, color: '#E92063', logo: pydantic }
   - { name: FastAPI, color: '#009688', logo: fastapi }
+  - { name: MongoDB, color: '#47A248', logo: mongodb }
   - { name: SQLite, color: '#003B57', logo: sqlite }
   - { name: Sentence Transformers, color: '#FFD21E', logo: huggingface, dark: true }
   - { name: spaCy, color: '#09A3D5', logo: spacy }
@@ -32,21 +41,11 @@ stackLayers:
   - { layer: Job data, tools: 'Jobicy remote-jobs API through httpx, with retries and a query cache' }
   - { layer: Matching, tools: 'Hand-written TF-IDF cosine scorer, optional sentence-transformers (all-MiniLM-L6-v2) embeddings, seniority and degree filters' }
   - { layer: Cover letters, tools: 'Local Ollama model, or a grounded brief for the host AI to write from' }
-  - { layer: Storage, tools: 'SQLite on anyio worker threads, Pydantic v2 models, pydantic-settings configuration' }
+  - { layer: Storage (v1), tools: 'MongoDB (Atlas or local) through pymongo: SHA-256 deduplicated job collection with unique indexes and upserts, job queue with atomic counters, web sessions, mongomock for tests' }
+  - { layer: Storage (v2), tools: 'SQLite on anyio worker threads, Pydantic v2 models, pydantic-settings configuration' }
   - { layer: Serving, tools: 'FastAPI REST API on uvicorn, Next.js 16 / React 19 / Tailwind 4 web app with types generated from the OpenAPI spec' }
   - { layer: Quality, tools: 'pytest (268 tests, 82% coverage), ruff, mypy --strict, structlog, CI on Linux, macOS and Windows' }
   - { layer: Delivery, tools: 'uv and uv.lock, Docker and docker compose, GitHub Actions' }
 ---
 
 Career Craft is an MCP agent that allows a user to upload or paste a resume, parses metadata (skills, roles, experience), and recommends suitable job openings. It started as a team final project for an AI course, where I did most of the development, and I have since carried it forward.
-
-## Key features
-
-- Resume parsing and entity recognition (roles, skills, dates)
-- Job recommendation engine that matches opportunities to parsed resume metadata
-- Generative AI assistant to draft tailored cover letters and suggest resume edits
-- Exportable, ATS-friendly resume formatting and cover letter templates
-
-## Tech highlights
-
-Natural Language Processing, semantic search, prompt engineering, lightweight agent orchestration.
