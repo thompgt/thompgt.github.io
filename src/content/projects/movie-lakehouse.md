@@ -1,7 +1,7 @@
 ---
 title: Movie Lakehouse & Atoti Cube
 summary: A medallion lakehouse that lands IMDb, MovieLens and IMDb review data through raw, silver and gold layers with Polars, DuckDB and dbt, and serves the gold layer as an in-memory ActivePivot (Atoti) OLAP cube.
-tags: [Atoti, dbt, Polars, DuckDB, Data Engineering, scikit-learn, Apache Parquet, CI/CD]
+tags: [Atoti, dbt, Polars, DuckDB, Data Engineering, scikit-learn, Apache Parquet, CI/CD, Docker]
 order: 5
 repo: https://github.com/thompgt/IMDb_Sentiment_Analyzer
 cover: /images/projects/movies-clapperboard-2008.jpg
