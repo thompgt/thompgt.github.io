@@ -1,8 +1,8 @@
 ---
 title: Tokyo Rail Congestion Heatmap
 summary: A near-real-time data pipeline for Tokyo-area rail, from raw API and PDF sources through bronze, silver and gold layers in PostGIS with dbt, to a Grafana dashboard that maps where crowded lines run and which are disrupted right now.
-tags: [dbt, Data Engineering, Grafana, PostgreSQL, Docker, Medallion]
-order: 0.3
+tags: [dbt, Data Engineering, Grafana, PostgreSQL, Docker, Medallion, Data Visualization, CI/CD]
+order: 7
 repo: https://github.com/thompgt/station-congestion-heatmap
 cover: /images/projects/tokyo-congestion-heatmap.jpg
 coverCredit:

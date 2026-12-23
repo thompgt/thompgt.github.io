@@ -1,8 +1,8 @@
 ---
 title: F1 Points Calculator
 summary: Re-scores every Formula 1 season since 1950 under modern, historical, or custom points systems to show how each championship would have finished.
-tags: [Google BigQuery, DuckDB, FastAPI, Vertex AI, Google Cloud Run]
-order: 0
+tags: [Google BigQuery, DuckDB, FastAPI, Vertex AI, Google Cloud Run, Docker, ChromaDB]
+order: 2
 featured: true
 repo: https://github.com/thompgt/F1_points_application
 cover: /images/projects/mclaren-2007-usgp.jpg

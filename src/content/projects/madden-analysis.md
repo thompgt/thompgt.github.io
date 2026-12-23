@@ -2,7 +2,7 @@
 title: Madden vs Reality
 summary: Tests whether Madden NFL ratings know something the box score doesn't, by forecasting each player's on-field impact after a rating is published and serving the results through an MLflow-tracked model, an API and a web app.
 tags: [Machine Learning, MLflow, DuckDB, Pydantic, AutoML, SHAP, Apache Parquet]
-order: 0.75
+order: 11
 repo: https://github.com/thompgt/madden-analysis
 cover: /images/projects/madden-lambeau-2016.jpg
 coverCredit:
