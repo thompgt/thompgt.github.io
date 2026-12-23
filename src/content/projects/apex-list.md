@@ -1,7 +1,7 @@
 ---
 title: ApexList
 summary: A Letterboxd-style social platform for rating, reviewing, and ranking athletes across the NBA, F1, soccer, MLB, and NFL, with AI agents that build each athlete's profile.
-tags: [SQLAlchemy, React, MCP, FastAPI, PostgreSQL, TypeScript]
+tags: [SQLAlchemy, React, MCP, FastAPI, PostgreSQL, TypeScript, Redis, Vercel, Render]
 order: 10
 cover: /images/projects/apex-list-sports-balls.jpg
 coverCredit:

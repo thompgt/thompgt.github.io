@@ -1,7 +1,7 @@
 ---
 title: STP Trading Platform
 summary: A straight-through processing trading platform that takes a paper trade from market data through pre-trade risk, order lifecycle, compliance surveillance and settlement, with gen-AI agents that only draft for a human and full Prometheus and Grafana monitoring.
-tags: [Trading Systems, DuckDB, Kafka, Prometheus, Node.js, Docker, LLMs, Vite]
+tags: [Trading Systems, DuckDB, Kafka, Prometheus, Node.js, Docker, LLMs, Vite, AI Agents]
 order: 6
 repo: https://github.com/thompgt/trading-platform-stp
 cover: /images/projects/stp-nyse-floor.jpg
