@@ -58,6 +58,7 @@ export const techStack: Stack[] = [
       { name: 'NumPy', blurb: 'Fast numerical arrays', logos: [dev('numpy'), si('numpy')] },
       { name: 'Pandas', blurb: 'Dataframe wrangling', logos: [dev('pandas'), si('pandas')] },
       { name: 'dbt', blurb: 'SQL transformations & data tests', logos: ['https://github.com/dbt-labs.png?size=96'] },
+      { name: 'Dagster', blurb: 'Data pipeline orchestration', logos: ['https://github.com/dagster-io.png?size=96'] },
       { name: 'AWS Glue', blurb: 'Serverless ETL & data catalog', logos: ['https://github.com/aws.png?size=96'], glyph: 'arrow' },
       { name: 'Amazon Athena', blurb: 'Serverless SQL over S3', logos: ['https://github.com/aws.png?size=96'], glyph: 'database' },
     ],
