@@ -1,18 +1,22 @@
 ---
 title: ApexList
-summary: A Letterboxd-style social platform for rating, reviewing, and ranking athletes across the NBA, F1, soccer, MLB, and NFL, with AI agents that build each athlete's profile.
-tags: [SQLAlchemy, React, MCP, FastAPI, Apache Arrow, TypeScript, Redis, Multi-Agent Systems]
+summary: A Letterboxd-style platform for rating, reviewing and ranking athletes, with Bayesian leaderboards, AI bios checked against the source stats, and an Iceberg and DuckDB pipeline for NFL data.
+tags: [SQLAlchemy, React, MCP, FastAPI, Apache Iceberg, TypeScript, Redis, LLM Guardrails]
 order: 10
 cover: /images/projects/apex-list-sports-balls.jpg
 coverCredit:
   text: 'Card photo: Balls, by Marcus Quigmire, CC BY-SA 2.0'
   url: https://commons.wikimedia.org/wiki/File:Balls_(3078867052).jpg
 highlights:
-  - Lets users rate athletes on a 1–10 scale, write reviews, follow other users, and browse community "GOAT" lists ranked with Bayesian ratings, behind an async **FastAPI** + **SQLAlchemy** API.
-  - Builds athlete profiles with a **FastMCP** ingestion server whose tools pull stats from sources like the Ergast F1 and NBA APIs, scrape web context, and synthesize validated **Pydantic** profiles with an LLM.
-  - Stores stats for every sport in one table using **PostgreSQL** JSONB, with schema changes managed by Alembic migrations, and caches rating distributions in **Redis** with single-flight locks and jittered expiry so a cold cache doesn't flood the database.
-  - Covers accounts end to end, including email verification, password reset, token revocation, review moderation and reporting, blocking, and account deletion, with a **React 19** + **TypeScript** front end built on Vite.
+  - '**Fair rankings:** Bayesian averages pull athletes with few reviews toward the overall mean, so one 10/10 can''t top a leaderboard. Each sport is ranked in SQL, and athletes with under three reviews always sit below the rest.'
+  - '**Guardrails on AI bios:** Stats and awards come from code, and Gemini writes only the bio. Any bio that states a number or honour missing from the source stats is thrown away.'
+  - '**NFL data pipeline:** nflverse files are checked, loaded into an **Apache Iceberg** table by season, totalled with **DuckDB** and published to PostgreSQL. A bad load can be rolled back, and one that would lose over 20% of a season is refused.'
+  - '**Safe under concurrency:** The database allows one active review per user and athlete, so a double submit becomes an edit. **Redis** caching uses single-flight locks and jittered expiry so a cold cache doesn''t flood the database.'
+  - '**Social features:** Follows, a feed, comments, likes and notifications, plus review reporting with an admin queue, behind a versioned **FastAPI** API with rate limits, cursor paging and revocable logins.'
 screenshots:
+  - src: /images/projects/apex-list-rankings.png
+    alt: 'ApexList Global Rankings page, showing an F1 list of four drivers with their weighted ratings'
+    caption: The rankings page, running locally with sample ratings.
   - src: /images/projects/apex-list-share-card.png
     alt: 'ApexList share card: Rate the GOATs, with NBA, F1, soccer, MLB and NFL tags'
     caption: The share card ApexList uses for social link previews.
@@ -23,10 +27,28 @@ stack:
   - { name: SQLAlchemy, color: '#D71F00', logo: sqlalchemy }
   - { name: PostgreSQL, color: '#4169E1', logo: postgresql }
   - { name: Redis, color: '#FF4438', logo: redis }
+  - { name: Apache Iceberg, color: '#2B6CB0' }
+  - { name: Apache Arrow, color: '#2B2B2B', logo: apachearrow }
+  - { name: DuckDB, color: '#FFF000', logo: duckdb, dark: true }
+  - { name: Google Gemini, color: '#8E75B2', logo: googlegemini }
   - { name: React, color: '#61DAFB', logo: react, dark: true }
   - { name: TypeScript, color: '#3178C6', logo: typescript }
   - { name: Vite, color: '#646CFF', logo: vite }
   - { name: Docker, color: '#2496ED', logo: docker }
+  - { name: Prometheus, color: '#E6522C', logo: prometheus }
+  - { name: Grafana, color: '#F46800', logo: grafana }
+  - { name: GitHub Actions, color: '#2088FF', logo: githubactions }
+stackLayers:
+  - { layer: Frontend, tools: 'React 19, TypeScript, Vite and React Router' }
+  - { layer: API, tools: 'FastAPI with async SQLAlchemy; versioned routes, rate limits, cursor paging and standard problem+json errors' }
+  - { layer: Database, tools: 'PostgreSQL with JSONB for each sport''s stats and trigram fuzzy search; Alembic migrations' }
+  - { layer: Cache, tools: 'Redis for rankings and rating distributions' }
+  - { layer: Profiles, tools: 'FastMCP server with stat tools for the NBA, F1 (Jolpica), NFL and MLB; Gemini structured output with a grounding check' }
+  - { layer: NFL pipeline, tools: 'nflverse Parquet, Apache Arrow, Apache Iceberg (PyIceberg) and DuckDB, run from a command line' }
+  - { layer: Quality, tools: 'pytest and Vitest suites, Ruff and ESLint, run by GitHub Actions on every pull request' }
+  - { layer: Monitoring, tools: 'Prometheus and Grafana in an optional local Docker Compose stack' }
 ---
 
-Athlete data is spread across dozens of sources and changes every season, so ApexList builds and updates player profiles automatically. A pipeline of AI agents combines hard stats from sports APIs with research from the web. On top of those profiles sits a social layer, similar to Letterboxd for film or Beli for restaurants: you log the athletes you've watched, rate and review them, and see where they land in community-ranked GOAT debates for each sport.
+ApexList is [Letterboxd](https://letterboxd.com) for athletes. You log the athletes you've watched, rate them from 1 to 10, write reviews, follow other fans, and see where everyone lands in each sport's GOAT debate.
+
+Two problems shaped the design. Every sport keeps different stats, so athletes share one table with a flexible stats column, and NFL season totals come from a separate game-by-game pipeline. And a language model will happily invent a championship, so it only gets to write the bio, and its numbers and honours are checked against the source stats before anything is saved.
