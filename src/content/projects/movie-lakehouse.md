@@ -1,7 +1,7 @@
 ---
-title: Movie Lakehouse & Atoti Cube
-summary: A medallion lakehouse that lands IMDb, MovieLens and IMDb review data through raw, silver and gold layers with Polars, DuckDB and dbt, and serves the gold layer as an in-memory ActivePivot (Atoti) OLAP cube.
-tags: [Atoti, dbt, Polars, DuckDB, Data Engineering, scikit-learn, Apache Parquet, CI/CD, Docker]
+title: Movie Lakehouse, OLAP Cube & Review Analyser
+summary: A movie data platform that takes IMDb, MovieLens and review data through raw, silver and gold layers with Polars, dbt and DuckDB, then serves it as Atoti OLAP cubes. A separate FastAPI and React app scores review sentiment and shows the words behind each result.
+tags: [Atoti, dbt, Polars, DuckDB, Dimensional Modeling, scikit-learn, TypeScript, CI/CD, Docker]
 order: 5
 repo: https://github.com/thompgt/IMDb_Sentiment_Analyzer
 cover: /images/projects/movies-clapperboard-2008.jpg
@@ -10,12 +10,12 @@ coverCredit:
   url: https://commons.wikimedia.org/wiki/File:Clapperboard,_O2_film,_September_2008.jpg
 highlights:
   - '**Medallion architecture:** a **raw (bronze)** layer of append-only Parquet partitions where every column lands as a string with lineage columns (ingest date, source file, ingested-at), so a bad value never blocks landing; typed **silver** models; and **gold** star-schema marts (dim_film, dim_person, fact_film, a film × genre bridge) in one **DuckDB** file.'
-  - '**Ingestion at scale on one machine:** **Polars** streams the multi-GB IMDb TSV dumps to zstd Parquet without loading them into memory, alongside MovieLens and the aclImdb review corpus. A manifest table records each landed table''s sha256, bytes, rows and duration, and schema contracts fail loudly when an upstream column is renamed.'
+  - '**Ingestion at scale on one machine:** **Polars** streams the multi-GB IMDb TSV dumps to zstd Parquet without loading them into memory, alongside MovieLens and the aclImdb review corpus. A manifest table records each landed table''s sha256, bytes, rows and duration, and column checks fail loudly when an upstream column is renamed.'
   - '**No personal data, licence-checked sources:** people land as IMDb ids only (no names or birth years) and MovieLens ratings are rolled up to counts at landing, so no user ids are stored; tests fail if a personal column ever appears. Every source''s terms are checked and documented, which is why TMDB was dropped: its terms forbid ML use of its data.'
   - '**Data budget without broken joins:** every raw table is capped at 100,000 rows through one shared, hash-selected film set, so IMDb credits, ratings and reviews are all trimmed to the same films and the joins still line up.'
-  - '**dbt transformations:** silver models with **contracts** and gold marts built with **dbt-core + dbt-duckdb**, tested with unique, not-null, relationship and accepted-value tests plus a custom test that proves talent features are **point-in-time**: a director''s or actor''s track record only counts films released before the one being scored.'
+  - '**dbt transformations:** silver models and gold marts built with **dbt-core + dbt-duckdb**, tested with unique, not-null, relationship and accepted-value tests plus a custom test that proves talent features are **point-in-time**: a director''s or actor''s track record only counts films released before the one being scored.'
   - '**ActivePivot (Atoti) cube:** four cubes at the grain each question needs (Films, Film genres, Credits, MovieLens ratings), with **vote-weighted** ratings rather than means of means, fractional genre counts so totals never double-count, a critics-vs-crowd IMDb minus MovieLens measure, and career spans, explored in Atoti''s built-in web app.'
-  - '**Where it started:** a TF-IDF + linear-model sentiment classifier for IMDb reviews with a **Streamlit** demo, **Docker** services and a **pytest** suite, which the lakehouse now grows around.'
+  - '**Explainable review analyser:** a TF-IDF and logistic regression model served through a typed **FastAPI** API to a **React + TypeScript** app. Each result shows its probability and the words that drove it, and the frontend''s types are generated from the API schema.'
 stack:
   - { name: Python, color: '#3776AB', logo: python }
   - { name: Polars, color: '#CD792C', logo: polars }
@@ -25,17 +25,23 @@ stack:
   - { name: Parquet, color: '#50ABF1' }
   - { name: httpx, color: '#2B2B2B' }
   - { name: scikit-learn, color: '#F7931E', logo: scikitlearn }
-  - { name: Streamlit, color: '#FF4B4B', logo: streamlit }
+  - { name: FastAPI, color: '#009688', logo: fastapi }
+  - { name: React 19, color: '#61DAFB', logo: react, dark: true }
+  - { name: TypeScript, color: '#3178C6', logo: typescript }
+  - { name: Vite, color: '#646CFF', logo: vite }
+  - { name: Tailwind CSS, color: '#06B6D4', logo: tailwindcss }
   - { name: Docker, color: '#2496ED', logo: docker }
   - { name: pytest, color: '#0A9EDC', logo: pytest }
+  - { name: GitHub Actions, color: '#2088FF', logo: githubactions }
 stackLayers:
   - { layer: Sources, tools: 'IMDb non-commercial dataset dumps, MovieLens, the aclImdb review corpus (Maas et al., 2011)' }
   - { layer: Ingestion, tools: 'Python with httpx and Polars; append-only raw Parquet partitions with lineage columns and an ingest manifest' }
   - { layer: Storage, tools: 'Parquet (zstd) and a single DuckDB warehouse file with raw, silver and gold schemas' }
-  - { layer: Transformation, tools: 'dbt-core + dbt-duckdb: silver models with contracts, gold marts and point-in-time talent features' }
+  - { layer: Transformation, tools: 'dbt-core + dbt-duckdb: typed silver models, gold marts and point-in-time talent features' }
   - { layer: Serving, tools: 'Atoti Community Edition (ActivePivot): four in-memory OLAP cubes over the gold layer' }
+  - { layer: Review analyser, tools: 'scikit-learn model behind a FastAPI API; React, TypeScript, Vite, Tailwind CSS and shadcn/ui frontend' }
   - { layer: Orchestration, tools: 'A movies CLI: ingest, build, profile, manifest, serve' }
-  - { layer: Quality, tools: 'dbt data tests, pytest on fixture warehouses with no network, schema contracts at landing, no-personal-data tests' }
+  - { layer: Quality, tools: 'dbt data tests, pytest on fixture warehouses with no network, column checks at landing, no-personal-data tests, Vitest for the web app, ruff and ESLint in GitHub Actions' }
 ---
 
-I started this as an IMDb review sentiment classifier and kept asking bigger questions about the films behind the reviews: do critics and crowds agree, how have genres shifted by decade, and how do directors' and actors' track records build up over their careers? Answering those needed a proper data platform, so I built one on free tools. Raw files land untouched in a bronze layer, dbt shapes them into typed silver tables and gold marts in DuckDB, and an Atoti (ActivePivot) cube serves the gold layer for slice-and-dice analysis.
+I started this as an IMDb review sentiment classifier and kept asking bigger questions about the films behind the reviews: do critics and crowds agree, how have genres shifted by decade, and how do directors' and actors' track records build up over their careers? Answering those needed a proper data platform, so I built one on free tools. The data lands as text in a bronze layer, trimmed to one shared set of films, dbt shapes them into typed silver tables and gold marts in DuckDB, and an Atoti (ActivePivot) cube serves the gold layer for slice-and-dice analysis. The original classifier is still here, now as a web app that explains each prediction.
