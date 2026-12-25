@@ -2,7 +2,7 @@
 title: Slipstream
 summary: A Formula 1 simulator that runs in the browser. You drive a 2026 Ferrari around Marina Bay at night from inside the helmet, on a vehicle model written from scratch in TypeScript and rendered with Three.js.
 tags: [Claude Code, Spec-Driven Development, Agent Skills, TypeScript, Three.js, Physics Simulation, Vitest]
-order: 11
+order: 12
 repo: https://github.com/thompgt/slipstream
 demo: https://thompgt.github.io/slipstream/
 cover: /images/projects/slipstream-cockpit.jpg
