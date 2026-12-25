@@ -1,7 +1,7 @@
 ---
 title: Movie Lakehouse, OLAP Cube & Review Analyser
 summary: A movie data platform that takes IMDb, MovieLens and review data through raw, silver and gold layers with Polars, dbt and DuckDB, then serves it as Atoti OLAP cubes. A separate FastAPI and React app scores review sentiment and shows the words behind each result.
-tags: [Atoti, dbt, Polars, DuckDB, Dimensional Modeling, scikit-learn, TypeScript, CI/CD, Docker]
+tags: [Atoti, dbt, Polars, DuckDB, Dimensional Modeling, scikit-learn, TypeScript, Data Quality, Docker]
 order: 5
 repo: https://github.com/thompgt/IMDb_Sentiment_Analyzer
 cover: /images/projects/movies-clapperboard-2008.jpg
