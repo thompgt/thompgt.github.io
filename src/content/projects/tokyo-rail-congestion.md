@@ -1,7 +1,7 @@
 ---
 title: 'Tokyo Rail Live: Congestion, Delays and Next Trains'
 summary: A near-real-time data platform for Tokyo-area rail. It takes raw APIs and government PDFs through bronze, silver and gold layers in PostGIS with dbt, to Grafana dashboards showing where crowded lines run, what is disrupted now, and the next trains from any Tokyo Metro or Toei station.
-tags: [dbt, Dagster, Data Engineering, Grafana, PostgreSQL, Docker, Medallion, GitHub Actions, MCP]
+tags: [dbt, Dagster, LightGBM, Grafana, PostgreSQL, Docker, Medallion, GitHub Actions, MCP]
 order: 7
 cover: /images/projects/tokyo-congestion-heatmap.jpg
 coverCredit:
