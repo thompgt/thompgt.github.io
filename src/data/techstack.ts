@@ -55,6 +55,7 @@ export const techStack: Stack[] = [
       { name: 'Apache Arrow', blurb: 'Columnar in-memory format', logos: [si('apachearrow')], glyph: 'arrow' },
       { name: 'Apache Parquet', blurb: 'Columnar file storage', logos: [si('apacheparquet')] },
       { name: 'Apache Iceberg', blurb: 'Open table format', logos: ['https://iceberg.apache.org/assets/images/favicon-96x96.png'] },
+      { name: 'Delta Lake', blurb: 'Versioned tables on Parquet', logos: ['https://github.com/delta-io.png?size=96', 'https://delta.io/favicon-32x32.png'], glyph: 'database' },
       { name: 'NumPy', blurb: 'Fast numerical arrays', logos: [dev('numpy'), si('numpy')] },
       { name: 'Pandas', blurb: 'Dataframe wrangling', logos: [dev('pandas'), si('pandas')] },
       { name: 'dbt', blurb: 'SQL transformations & data tests', logos: ['https://github.com/dbt-labs.png?size=96'] },
