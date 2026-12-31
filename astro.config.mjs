@@ -21,6 +21,7 @@ export default defineConfig({
     '/portfolio/market-forecasting': '/projects/market-forecasting',
     '/portfolio/mta-congestion-pricing': '/projects/mta-congestion-pricing',
     '/portfolio/slide-quant': '/projects',
+    '/projects/slipstream': '/projects',
   },
   vite: {
     plugins: [tailwindcss()],
