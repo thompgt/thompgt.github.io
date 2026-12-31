@@ -19,7 +19,7 @@ npm run preview   # serve the production build locally
 | What | Where |
 | --- | --- |
 | Name, bio, links, nav | `src/data/site.ts` |
-| Experience (home page cards) | `src/data/resume.ts` |
+| Experience, skills, interests | `src/data/resume.json` (checked by `src/data/resume.ts` on every build) |
 | Résumé PDF (shown on `/resume`, linked from Contact) | `public/resume.pdf` |
 | Home page tech stack (categories, tools, logos) | `src/data/techstack.ts` |
 | Projects (one Markdown file each) | `src/content/projects/` |
