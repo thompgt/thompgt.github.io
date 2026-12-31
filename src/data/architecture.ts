@@ -534,4 +534,41 @@ export const architecture: Record<string, Diagram> = {
       e('scorer', 'mysql', { label: 'scored results', path: 'M550 590H761V50H741', labelAt: [655, 594] }),
     ],
   },
+
+  'trading-risk-dashboard': {
+    summary:
+      'A Java simulator writes trades and prices as CSV files; real daily prices are planned as a second source. A Spark job first checks that the input is complete. If anything is missing, the job stops and names the bad row. Otherwise it calculates daily profit, passes the positions on to work out their profit under 500 past days, and writes both as Parquet. ClickHouse loads the Parquet files and calculates value-at-risk for any slice. Still in progress: a Spring Boot risk API that reads ClickHouse, keeps limits and alerts in PostgreSQL and feeds a React dashboard.',
+    groups: [
+      { title: 'Spark job', area: [0, 1, 2, 2] },
+      { title: 'In progress', area: [1, 5, 2, 6] },
+    ],
+    nodes: {
+      simulator: n(0, 0, 'service', 'Simulator', 'Java, seeded'),
+      files: n(1, 0, 'store', 'CSV files', 'Trades, prices'),
+      prices: n(2, 0, 'external', 'Real prices', 'Free daily data', true),
+      stop: n(0, 1, 'service', 'Job stops', 'Names the bad row'),
+      complete: n(1, 1, 'decision', 'Input', 'complete?'),
+      daily: n(1, 2, 'service', 'Daily profit', 'Price and FX moves'),
+      scenarios: n(2, 2, 'service', 'Scenario profit', '500 past days'),
+      parquet: n(1, 3, 'store', 'Parquet', '4.8M rows'),
+      clickhouse: n(1, 4, 'store', 'ClickHouse', 'VaR for any slice'),
+      api: n(1, 5, 'service', 'Risk API', 'Spring Boot', true),
+      postgres: n(2, 5, 'store', 'PostgreSQL', 'Limits, alerts', true),
+      dashboard: n(1, 6, 'service', 'Dashboard', 'React', true),
+    },
+    edges: [
+      e('simulator', 'files'),
+      e('prices', 'files', { dashed: true }),
+      e('files', 'complete'),
+      e('complete', 'stop', { label: 'no' }),
+      e('complete', 'daily', { label: 'yes' }),
+      e('daily', 'scenarios'),
+      e('daily', 'parquet'),
+      e('scenarios', 'parquet', { path: 'M475 293V374H361' }),
+      e('parquet', 'clickhouse', { label: 'load' }),
+      e('clickhouse', 'api', { dashed: true }),
+      e('api', 'postgres', { dashed: true, both: true }),
+      e('api', 'dashboard', { dashed: true }),
+    ],
+  },
 };
