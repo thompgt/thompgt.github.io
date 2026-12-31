@@ -51,15 +51,16 @@ const e = (from: string, to: string, rest: Omit<DiagramEdge, 'from' | 'to'> = {}
 export const architecture: Record<string, Diagram> = {
   'career-craft': {
     summary:
-      'An AI assistant reaches the MCP server over JSON-RPC, and the Next.js web app reaches the FastAPI REST API over HTTP. Both share one service layer, which reads and writes SQLite and calls the resume parser, job search, match engine and letter writer. Job search calls the Jobicy API; in version 1 it also saved jobs to MongoDB with SHA-256 deduplication. The match engine can use an optional embeddings model. If Ollama is available, the letter writer drafts a cover letter with it; if not, it returns a grounded brief for the assistant to write from.',
+      'An AI assistant reaches the MCP server over JSON-RPC, and the Next.js web app reaches the FastAPI REST API over HTTP. Both share one service layer, which reads and writes SQLite and calls the resume parser, job search, match engine, resume tailor and letter writer. The resume tailor fits a resume to one job and checks every rewrite before the user reviews it. Job search calls the Jobicy API; in version 1 it also saved jobs to MongoDB with SHA-256 deduplication. The match engine can use an optional embeddings model. If Ollama is available, the letter writer drafts a cover letter with it; if not, it returns a grounded brief for the assistant to write from.',
     groups: [{ title: 'CareerCraft (runs locally)', area: [0, 1, 3, 3] }],
     nodes: {
       assistant: n(1, 0, 'external', 'AI assistant', 'Claude, Cursor'),
       web: n(2, 0, 'service', 'Web app', 'Next.js'),
-      mcp: n(1, 1, 'service', 'MCP server', 'FastMCP, 7 tools'),
+      mcp: n(1, 1, 'service', 'MCP server', 'FastMCP, 11 tools'),
       api: n(2, 1, 'service', 'REST API', 'FastAPI'),
       core: n(1.5, 2, 'service', 'Service layer', 'Shared by both'),
       sqlite: n(3, 2, 'store', 'SQLite', 'Jobs, resumes, letters'),
+      tailor: n(0, 2, 'service', 'Resume tailor', 'Checked edits'),
       resume: n(0, 3, 'service', 'Resume parser', 'PyMuPDF, python-docx'),
       jobs: n(1, 3, 'service', 'Job search', 'httpx, cached'),
       match: n(2, 3, 'service', 'Match engine', 'TF-IDF, skill gaps'),
@@ -77,6 +78,7 @@ export const architecture: Record<string, Diagram> = {
       e('mcp', 'core'),
       e('api', 'core'),
       e('core', 'sqlite', { both: true }),
+      e('core', 'tailor'),
       e('core', 'resume'),
       e('core', 'jobs'),
       e('core', 'match'),
