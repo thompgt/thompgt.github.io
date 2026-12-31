@@ -408,7 +408,7 @@ export const architecture: Record<string, Diagram> = {
   },
   'stp-trading-platform': {
     summary:
-      'A React web app calls an Express API, which also serves Dagster data jobs and AI agents that only draft for a person to approve. Yahoo Finance bars are stored in DuckDB. Each order goes through pre-trade risk checks, using derivatives prices and margin. A failed order is rejected with a reason; a passed one is saved to PostgreSQL together with its event. An outbox relays events to Apache Kafka or an in-process bus, which wakes simulated venues that fill at the bid or ask and a settlement step that posts to the ledger; both write back to PostgreSQL. Outside the order path, a tick writer stores fills with their quotes in a tick store: DuckDB by default, with KDB-X and q planned as an option. A cost report compares each fill with the arrival price, midpoint and VWAP. OpenTelemetry and Grafana monitor the platform.',
+      'A React web app calls an Express API, which also serves Dagster data jobs and AI agents that only draft for a person to approve. Yahoo Finance bars are stored in DuckDB. Each order goes through pre-trade risk checks, using derivatives prices and margin. A failed order is rejected with a reason; a passed one is saved to PostgreSQL together with its event. An outbox relays events to Apache Kafka or an in-process bus, which wakes simulated venues that fill at the bid or ask and a settlement step that posts to the ledger; both write back to PostgreSQL. Outside the order path, a tick writer stores fills with their quotes in a tick store: DuckDB by default, with QuestDB planned as an option. A cost report compares each fill with the arrival price, midpoint and VWAP. OpenTelemetry and Grafana monitor the platform.',
     groups: [
       { title: 'Straight-through processing', area: [1, 2, 3, 4] },
       { title: 'Execution cost, outside the order path', area: [1, 5, 3, 7] },
@@ -431,7 +431,7 @@ export const architecture: Record<string, Diagram> = {
       writer: n(2, 5, 'service', 'Tick writer', 'Fills with quotes'),
       duck: n(1, 6, 'store', 'DuckDB ticks', 'Default'),
       choice: n(2, 6, 'decision', 'Which', 'tick store?'),
-      kdb: n(3, 6, 'store', 'KDB-X', 'q as-of joins, planned', true),
+      questdb: n(3, 6, 'store', 'QuestDB', 'Optional, planned', true),
       cost: n(2, 7, 'service', 'Cost report', 'Arrival, mid, VWAP'),
     },
     edges: [
@@ -453,9 +453,9 @@ export const architecture: Record<string, Diagram> = {
       e('bus', 'writer', { label: 'fills' }),
       e('writer', 'choice'),
       e('choice', 'duck'),
-      e('choice', 'kdb', { dashed: true }),
+      e('choice', 'questdb', { dashed: true }),
       e('duck', 'cost'),
-      e('kdb', 'cost', { dashed: true }),
+      e('questdb', 'cost', { dashed: true }),
     ],
   },
   'running-app': {
