@@ -180,17 +180,18 @@ export const architecture: Record<string, Diagram> = {
 
   'sith-holocron': {
     summary:
-      'Offline, Wookieepedia articles become linked Obsidian notes in a lore vault. The notes and screenplay lines are chunked, embedded and stored in a FAISS and BM25 search index. When someone asks a question, the React chat UI calls the FastAPI chat API, which checks rate limits. Over the limit, it returns a 429 reply. Within the limit, a hybrid retriever searches for facts, the character’s voice and linked notes, the prompt builder keeps facts apart from voice, and the Groq LLM streams the answer back to the chat UI over server-sent events.',
+      'Offline, Wookieepedia articles become linked Markdown notes in a lore vault, and their links can be loaded into Neo4j. The notes and screenplay lines are chunked, embedded and stored in a FAISS and BM25 search index. When someone asks a question, the React chat UI calls the FastAPI chat API, which checks rate limits. Over the limit, it returns a 429 reply. Within the limit, a hybrid retriever searches for facts, the character’s voice and linked notes, using Neo4j for questions about how characters relate. The prompt builder keeps facts apart from voice, and the Groq LLM streams the answer back to the chat UI over server-sent events.',
     groups: [
       { title: 'Index build (offline)', area: [0, 0, 3, 1] },
       { title: 'Answering a question', area: [0, 2, 3, 4], titleX: 385 },
     ],
     nodes: {
       wookieepedia: n(0, 0, 'external', 'Wookieepedia', 'MediaWiki API'),
-      vault: n(1, 0, 'store', 'Lore vault', 'Obsidian notes'),
+      vault: n(1, 0, 'store', 'Lore vault', 'Linked notes'),
       embed: n(2, 0, 'service', 'Chunk and embed', 'MiniLM model'),
       index: n(3, 0, 'store', 'Search index', 'FAISS, BM25'),
       scripts: n(2, 1, 'external', 'Screenplays', 'Lines by speaker'),
+      graph: n(2, 2, 'store', 'Neo4j graph', 'Who trained whom', true),
       ui: n(0, 2, 'service', 'Chat UI', 'React'),
       api: n(1, 2, 'service', 'Chat API', 'FastAPI'),
       limited: n(0, 3, 'service', '429 reply', 'Retry-After'),
@@ -210,7 +211,8 @@ export const architecture: Record<string, Diagram> = {
       e('limits', 'retriever', { label: 'yes' }),
       e('limited', 'ui'),
       e('index', 'retriever', { path: 'M665 77V374H551' }),
-      e('vault', 'retriever', { label: 'note links', dashed: true, path: 'M285 77V206H475V346', labelAt: [285, 162] }),
+      e('vault', 'graph', { label: 'note links', dashed: true, path: 'M285 77V206H475V238', labelAt: [285, 162] }),
+      e('graph', 'retriever', { dashed: true }),
       e('retriever', 'prompt'),
       e('prompt', 'groq'),
       e('groq', 'ui', { label: 'streamed answer (SSE)', path: 'M665 509V535H-3V266H19', labelAt: [380, 539] }),
