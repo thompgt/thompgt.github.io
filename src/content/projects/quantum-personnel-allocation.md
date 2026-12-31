@@ -1,7 +1,7 @@
 ---
 title: Quantum Personnel Allocation
 summary: Assigns tasks to people under skill, capacity and priority limits, and compares a greedy method, OR-Tools CP-SAT and a simulated quantum algorithm on exactly the same problem.
-tags: [Spec-Driven Development, Quantum Computing, Java, Spring Boot, MySQL, OpenAPI, TypeScript]
+tags: [Claude Code, Quantum Computing, Java, Spring Boot, MySQL, OpenAPI, TypeScript, ClickHouse]
 order: 11
 cover: /images/projects/quantum-allocation-runs-cover.png
 highlights:
@@ -23,6 +23,7 @@ stack:
   - { name: Java 21, color: '#E76F00', logo: openjdk }
   - { name: Spring Boot, color: '#6DB33F', logo: springboot }
   - { name: MySQL, color: '#4479A1', logo: mysql }
+  - { name: ClickHouse, color: '#FFCC01', logo: clickhouse, dark: true }
   - { name: Flyway, color: '#CC0200', logo: flyway }
   - { name: OpenAPI, color: '#6BA539', logo: openapiinitiative }
   - { name: Python, color: '#3776AB', logo: python }
@@ -37,13 +38,13 @@ stack:
   - { name: pytest, color: '#0A9EDC', logo: pytest }
   - { name: Docker, color: '#2496ED', logo: docker }
 stackLayers:
-  - { layer: API, tools: 'Spring Boot on Java 21: validated create, edit and delete, frozen scenarios, scoring, a bounded queue for solver runs, stable error codes and OpenAPI docs' }
+  - { layer: API, tools: 'Spring Boot on Java 21: validated create, edit and delete, frozen scenarios, scoring, Kafka queues for solver runs, stable error codes and OpenAPI docs' }
   - { layer: Worker, tools: 'Python and FastAPI service with the greedy, OR-Tools CP-SAT and Qiskit QAOA solvers' }
-  - { layer: Storage, tools: 'MySQL 8.4 in Docker, with Flyway migrations, constraints, scenario snapshots, run results and an audit table' }
+  - { layer: Storage, tools: 'MySQL 8.4 in Docker, with Flyway migrations, constraints, scenario snapshots, run results and an audit table, plus ClickHouse for comparing finished runs' }
   - { layer: Frontend, tools: 'React and TypeScript, built with Vite and served by nginx' }
   - { layer: Quality, tools: 'JUnit with Testcontainers, Vitest with Testing Library, pytest and Ruff, plus a repeatable benchmark with random guessing as the control' }
   - { layer: Delivery, tools: 'Docker Compose, with health checks and ports open to the local machine only' }
-  - { layer: Planned, tools: 'Kafka for job events, ClickHouse for comparing runs, and monitoring' }
+  - { layer: Planned, tools: 'Monitoring' }
 ---
 
 Deciding who does what sounds simple until skills, limited hours and competing priorities all apply at once. This project treats it as an optimization problem and asks how a small quantum algorithm, simulated on a laptop, compares with the classical methods people would really use. Classical solvers are the baseline and the quantum side is a research benchmark, so the aim is an honest comparison rather than a promised speedup. The answer so far: QAOA learns enough to beat random guessing on tiny teams, while CP-SAT solves the same weeks in about 10 milliseconds and proves that nothing scores better.
