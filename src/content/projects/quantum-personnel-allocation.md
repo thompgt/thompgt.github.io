@@ -1,7 +1,7 @@
 ---
 title: Quantum Personnel Allocation
 summary: Assigns tasks to people under skill, capacity and priority limits, and compares a greedy method, OR-Tools CP-SAT and a simulated quantum algorithm on exactly the same problem.
-tags: [Spec-Driven Development, Quantum Computing, Java, Spring Boot, MySQL]
+tags: [Spec-Driven Development, Quantum Computing, Java, Spring Boot, MySQL, OpenAPI, TypeScript]
 order: 11
 cover: /images/projects/quantum-allocation-runs-cover.png
 highlights:
