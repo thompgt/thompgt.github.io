@@ -1,0 +1,209 @@
+---
+import type { Diagram, DiagramEdge, DiagramNode, NodeKind } from '../data/architecture';
+
+interface Props {
+  diagram: Diagram;
+  title: string;
+}
+const { diagram, title } = Astro.props;
+const { groups, nodes, edges, summary } = diagram;
+
+/** Half width and half height of a box; decisions are a little taller. */
+const W = 75;
+const H = 27;
+const DECISION_H = 34;
+const x = (col: number) => 95 + col * 190;
+const y = (row: number) => 50 + row * 108;
+const halfHeight = (node: DiagramNode) => (node.kind === 'decision' ? DECISION_H : H);
+
+const styles: Record<NodeKind, { fill: string; stroke: string; label: string }> = {
+  service: { fill: '#deebff', stroke: '#4c78b8', label: 'Service or step' },
+  store: { fill: '#e3fcef', stroke: '#3f8f6b', label: 'Data store' },
+  model: { fill: '#eae6ff', stroke: '#7a68b3', label: 'AI or ML model' },
+  external: { fill: '#f4f5f7', stroke: '#7a869a', label: 'Outside system or user' },
+  decision: { fill: '#fff7d6', stroke: '#b58a1b', label: 'Decision' },
+};
+
+const all = Object.values(nodes);
+const kinds = (Object.keys(styles) as NodeKind[]).filter((k) => all.some((node) => node.kind === k));
+const hasDashed = all.some((node) => node.dashed) || edges.some((edge) => edge.dashed);
+const height = y(Math.max(...all.map((node) => node.row))) + 60;
+
+/** Straight line within a row or column, otherwise down, across and down again. */
+function route(edge: DiagramEdge): { d: string; at: [number, number] } {
+  const a = nodes[edge.from];
+  const b = nodes[edge.to];
+  if (!a || !b) throw new Error(`Architecture diagram "${title}": unknown node in ${edge.from} -> ${edge.to}`);
+  const [ax, ay, bx, by] = [x(a.col), y(a.row), x(b.col), y(b.row)];
+  if (edge.path) return { d: edge.path, at: edge.labelAt ?? [ax, ay] };
+  if (a.row === b.row) {
+    const dir = bx > ax ? 1 : -1;
+    return { d: `M${ax + dir * W} ${ay}H${bx - dir * (W + 1)}`, at: edge.labelAt ?? [(ax + bx) / 2, ay - 6] };
+  }
+  if (b.row < a.row) {
+    return { d: `M${ax} ${ay - halfHeight(a)}V${by + halfHeight(b) + 1}`, at: edge.labelAt ?? [ax, (ay + by) / 2 + 4] };
+  }
+  const start = ay + halfHeight(a);
+  const end = by - halfHeight(b) - 1;
+  if (ax === bx) return { d: `M${ax} ${start}V${end}`, at: edge.labelAt ?? [ax, (start + end) / 2 + 4] };
+  const mid = (start + end + 1) / 2 - (a.kind === 'decision' ? 0 : 4);
+  return { d: `M${ax} ${start}V${mid}H${bx}V${end}`, at: edge.labelAt ?? [(ax + bx) / 2, mid + 4] };
+}
+const routed = edges.map((edge) => ({ ...edge, ...route(edge) }));
+
+const frames = groups.map((g) => {
+  const [c0, r0, c1, r1] = g.area;
+  const left = x(c0) - W - 10;
+  const top = y(r0) - H - 23;
+  const right = x(c1) + W + 10;
+  return { ...g, left, top, width: right - left, height: y(r1) + H + 12 - top, textX: g.titleX ?? right - 8 };
+});
+
+const cylinder = (cx: number, cy: number) => {
+  const [l, r, t, b] = [cx - W, cx + W, cy - H + 5, cy + H - 5];
+  return `M${l} ${t}V${b}A${W} 6 0 0 0 ${r} ${b}V${t}A${W} 6 0 0 0 ${l} ${t}A${W} 6 0 0 0 ${r} ${t}`;
+};
+---
+
+<figure class="rounded-xl border border-fg/10 bg-white p-4 shadow-sm">
+  <ul class="mb-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-body">
+    {
+      kinds.map((k) => (
+        <li class="flex items-center gap-1.5">
+          <span
+            aria-hidden="true"
+            class="inline-block h-2.5 w-3.5 border"
+            style={`background:${styles[k].fill};border-color:${styles[k].stroke}`}
+          />
+          {styles[k].label}
+        </li>
+      ))
+    }
+    {hasDashed && <li>Dashed: optional, side link or earlier version</li>}
+  </ul>
+  <div class="overflow-x-auto" tabindex="0" role="region" aria-label={`${title} architecture diagram, scrollable`}>
+    <svg viewBox={`-12 0 784 ${height}`} class="diagram" role="img" aria-label={summary}>
+      <defs>
+        <marker
+          id="arch-arrow"
+          viewBox="0 0 8 8"
+          refX="7"
+          refY="4"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
+          <path d="M0 0L8 4L0 8z" fill="#42526e"></path>
+        </marker>
+      </defs>
+      {
+        frames.map((f) => (
+          <>
+            <rect
+              x={f.left}
+              y={f.top}
+              width={f.width}
+              height={f.height}
+              rx="6"
+              fill={f.strong ? '#f5f9ff' : '#fafbfc'}
+              stroke={f.strong ? '#4c78b8' : '#97a0af'}
+              stroke-dasharray="5 4"
+            />
+            <text class:list={['frame', f.strong && 'strong']} x={f.textX} y={f.top + 14}>
+              {f.title}
+            </text>
+          </>
+        ))
+      }
+      {
+        routed.map((edge) => (
+          <path
+            d={edge.d}
+            fill="none"
+            stroke="#42526e"
+            stroke-width="1.3"
+            stroke-dasharray={edge.dashed ? '5 4' : undefined}
+            marker-end="url(#arch-arrow)"
+            marker-start={edge.both ? 'url(#arch-arrow)' : undefined}
+          />
+        ))
+      }
+      {
+        all.map((node) => {
+          const [cx, cy] = [x(node.col), y(node.row)];
+          const shape = {
+            fill: styles[node.kind].fill,
+            stroke: styles[node.kind].stroke,
+            'stroke-width': 1.2,
+            'stroke-dasharray': node.dashed ? '4 3' : undefined,
+          };
+          const drop = node.kind === 'store' ? 4 : 0;
+          return (
+            <>
+              {node.kind === 'store' ? (
+                <>
+                  <path {...shape} d={cylinder(cx, cy)} />
+                  <path {...shape} d={`M${cx - W} ${cy - H + 5}A${W} 6 0 0 1 ${cx + W} ${cy - H + 5}`} />
+                </>
+              ) : node.kind === 'decision' ? (
+                <path {...shape} d={`M${cx} ${cy - DECISION_H}L${cx + W} ${cy}L${cx} ${cy + DECISION_H}L${cx - W} ${cy}z`} />
+              ) : (
+                <rect {...shape} x={cx - W} y={cy - H} width={2 * W} height={2 * H} rx={node.kind === 'external' ? H : 4} />
+              )}
+              <text x={cx} y={cy - 2 + drop}>
+                {node.title}
+              </text>
+              <text class="sub" x={cx} y={cy + 13 + drop}>
+                {node.sub}
+              </text>
+            </>
+          );
+        })
+      }
+      {
+        routed
+          .filter((edge) => edge.label)
+          .map((edge) => (
+            <text class="edge" x={edge.at[0]} y={edge.at[1]}>
+              {edge.label}
+            </text>
+          ))
+      }
+    </svg>
+  </div>
+</figure>
+
+<style>
+  .diagram {
+    display: block;
+    width: 100%;
+    /* Below this the labels get too small to read, so the wrapper scrolls instead. */
+    min-width: 680px;
+    height: auto;
+  }
+  text {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    fill: #172b4d;
+    text-anchor: middle;
+  }
+  .sub,
+  .edge {
+    font-size: 11px;
+    fill: #42526e;
+  }
+  .edge {
+    paint-order: stroke;
+    stroke: #fff;
+    stroke-width: 5px;
+  }
+  .frame {
+    font-size: 12px;
+    fill: #42526e;
+    text-anchor: end;
+  }
+  .strong {
+    font-weight: 500;
+    fill: #172b4d;
+  }
+</style>

@@ -23,6 +23,7 @@ npm run preview   # serve the production build locally
 | Résumé PDF (shown on `/resume`, linked from Contact) | `public/resume.pdf` |
 | Home page tech stack (categories, tools, logos) | `src/data/techstack.ts` |
 | Projects (one Markdown file each) | `src/content/projects/` |
+| Project architecture diagrams (keyed by project file name) | `src/data/architecture.ts` |
 | Pages | `src/pages/` |
 | Layout and components | `src/layouts/`, `src/components/` |
 | Theme colors, fonts, animations | `src/styles/global.css` |

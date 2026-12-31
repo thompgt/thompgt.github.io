@@ -1,7 +1,9 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
 import Icon from '../../components/Icon.astro';
+import { architecture } from '../../data/architecture';
 import { rich } from '../../lib/rich';
 
 export async function getStaticPaths() {
@@ -21,6 +23,7 @@ const { project, next } = Astro.props;
 const { title, summary, tags, repo, demo, highlights, screenshots, stack, stackLayers, coverCredit } = project.data;
 /** Projects with highlights use the Markdown body as their summary, so the short card blurb is skipped. */
 const detailed = Boolean(highlights?.length);
+const diagram = architecture[project.id];
 const { Content } = await render(project);
 ---
 
@@ -69,6 +72,17 @@ const { Content } = await render(project);
             </li>
           ))}
         </ul>
+      )
+    }
+
+    {
+      diagram && (
+        <section class="mt-14">
+          <h2 data-reveal class="font-mono text-xs tracking-[0.2em] text-muted uppercase">Architecture</h2>
+          <div data-reveal class="mt-5">
+            <ArchitectureDiagram diagram={diagram} title={title} />
+          </div>
+        </section>
       )
     }
 
