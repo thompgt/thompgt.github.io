@@ -1,7 +1,7 @@
 ---
 title: STP Trading Platform
 summary: A paper-trading platform that takes stock, option and futures orders from pre-trade risk checks through simulated execution to settlement and reconciliation without manual steps. AI agents only draft, and a person approves.
-tags: [Trading Systems, Event-Driven Architecture, Kafka, Dagster, DuckDB, Node.js, OpenTelemetry, AI Agents]
+tags: [Trading Systems, KDB+/Q, Derivatives, Kafka, Dagster, DuckDB, Node.js, OpenTelemetry, AI Agents]
 order: 6
 repo: https://github.com/thompgt/trading-platform-stp
 cover: /images/projects/stp-nyse-floor.jpg
