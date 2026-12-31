@@ -12,6 +12,7 @@ highlights:
   - 'Built an order domain in **PostgreSQL** with a **state machine**, **pre-trade risk** checks on buying power, short selling, concentration and price limits, idempotent retries, and a **transactional outbox** relayed to **Apache Kafka**. Order events trigger execution, fills trigger settlement, and the order blotter updates live over **Server-Sent Events**.'
   - 'Gave traders control of live orders: cancel and amend, partial fills limited by market volume, day, immediate-or-cancel and fill-or-kill orders, market hours, and a **kill switch** that cancels every open order. A simulated **smart order router** splits orders across lit and dark venues.'
   - 'Added **derivatives**: options priced with **Black-Scholes** and Greeks, plus futures, forwards and CFDs, with margin requirements and cash settlement.'
+  - 'Measured **execution cost** by comparing every fill with the arrival price, midpoint and VWAP, using synthetic quotes built from real price bars. Quotes and fills are kept in **DuckDB**, outside the order path, so orders still fill and settle if that store is down. An optional **KDB+/q** store for the same data is planned: the roadmap and a connection test are written, and the q code comes next.'
   - 'Modelled post-trade processing with trade matching, **delivery-versus-payment** settlement, a **double-entry ledger** in integer cents, reconciliation against custodian and counterparty feeds, and a PDF report. Each account can settle the same day (**T+0**) or on **T+1**, using the NYSE calendar.'
   - 'Built portfolio accounting with **tax lots**, realized gains, time- and money-weighted returns against a benchmark, and a daily close that applies splits and dividends, then reconciles positions and cash.'
   - 'Split storage by job: **DuckDB** for market-data bars and analytics, Postgres for anything that can change an order, a position or a balance, with checksummed SQL migrations applied under an advisory lock so two deploys can never fork the schema.'
@@ -60,6 +61,7 @@ stackLayers:
   - { layer: Orders, tools: 'PostgreSQL order domain, state machine, pre-trade risk, idempotency keys, checksummed migrations' }
   - { layer: Events, tools: 'Transactional outbox relayed to Apache Kafka (kafkajs) or an in-process bus, Server-Sent Events to the UI' }
   - { layer: Execution, tools: 'Simulated smart order router with partial fills and market hours, plus a deterministic replay engine and strategy runner' }
+  - { layer: Execution cost, tools: 'Synthetic quotes and fills in DuckDB, cost report against arrival price, midpoint and VWAP; optional KDB+/q store planned' }
   - { layer: Derivatives, tools: 'Black-Scholes prices and Greeks for options, margin for futures, forwards, CFDs and written options' }
   - { layer: Post-trade, tools: 'Matching, enrichment, DVP settlement at T+0 or T+1, double-entry ledger, reconciliation, PDF reports' }
   - { layer: Portfolio, tools: 'Tax lots, realized gains, benchmark returns, corporate actions, daily close, Parquet archive' }
