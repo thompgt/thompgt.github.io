@@ -1,7 +1,7 @@
 ---
 title: Career Craft
 summary: An MCP agent that parses resumes, recommends jobs, fits a resume to a job, and generates tailored cover letters using generative AI.
-tags: [MCP, MongoDB, Ollama, Next.js, Redis, Recommender Systems, Sentence Transformers]
+tags: [MCP, MongoDB, Ollama, Next.js, Redis, Recommender Systems, Sentence Transformers, Docker]
 order: 1
 featured: true
 repo: https://github.com/thompgt/job-mcp-agent
