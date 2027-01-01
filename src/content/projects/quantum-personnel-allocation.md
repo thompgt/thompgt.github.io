@@ -10,7 +10,7 @@ highlights:
   - '**From people to qubits:** each scenario becomes a **QUBO** with penalties that make breaking a rule never worthwhile. Tests confirm this by trying every combination, and capacity limits are simplified to save qubits, up to 16 in total.'
   - '**Scenarios that cannot drift:** a snapshot freezes the people, skills, capacity and tasks of one week with a **SHA-256** checksum. Every edit to the planning data is audited in the same **database transaction** as the change itself.'
   - '**Runs that survive failures:** every request goes through **Kafka**, with a separate queue so that slow QAOA runs never hold up the other solvers. If the worker or the API stops during a run, the run starts again by itself, and **ClickHouse** compares all finished runs by solver and scenario size.'
-  - '**Spec-driven from the start:** a product requirements document came before any code, with the optimization model, user stories with acceptance criteria, and a definition of done. Its first release is now complete.'
+  - '**Spec-driven from the start:** a product requirements document came before any code, with the optimization model, user stories with acceptance criteria, and a definition of done. Its first three releases are now complete.'
   - '**Tested against known answers:** Java and Python tests share small cases whose best score is confirmed by trying everything. API tests run on a throwaway **MySQL** started by **Testcontainers**, and one command starts the whole app with **Docker Compose**.'
 screenshots:
   - src: /images/projects/quantum-allocation-runs.png
