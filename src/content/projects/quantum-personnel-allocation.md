@@ -1,8 +1,8 @@
 ---
 title: Quantum Personnel Allocation
 summary: Assigns tasks to people under skill, capacity and priority limits, and compares a greedy method, OR-Tools CP-SAT and a simulated quantum algorithm on exactly the same problem.
-tags: [Claude Code, Spec-Driven Development, Quantum Computing, Spring Boot, MySQL, OpenAPI, TypeScript, ClickHouse]
-order: 11
+tags: [Claude Code, Spec-Driven Development, Quantum Computing, Spring Boot, MySQL, TypeScript, ClickHouse]
+order: 12
 cover: /images/projects/quantum-allocation-runs-cover.png
 highlights:
   - '**Three solvers, one problem:** a greedy method, **OR-Tools CP-SAT** and **QAOA** on a local **Qiskit** simulator work on the same frozen scenario. An independent **Java** scorer checks and scores every answer, so a solver never marks its own work.'

@@ -2,7 +2,7 @@
 title: Running App
 summary: A Java and Spring Boot application for personal use that pulls my own Garmin training data into Postgres and TimescaleDB within a strict request quota, shows it in an Angular web app, and trains machine learning models on it to estimate and forecast my fitness.
 tags: [PostgreSQL, Spring Boot, TimescaleDB, REST API, Docker, SHAP, MLflow, Angular, PyTorch]
-order: 9
+order: 10
 cover: /images/projects/running-app-shoes-1860s.jpg
 coverCredit:
   text: 'Card photo: Dutton and Thorowgood running shoes, 1860–1865, thought to be the oldest surviving running shoes, Bata Shoe Museum, by Daderot, CC0'
