@@ -9,9 +9,9 @@ coverCredit:
   url: https://commons.wikimedia.org/wiki/File:Balls_(3078867052).jpg
 highlights:
   - '**Fair rankings:** Bayesian averages pull athletes with few reviews toward the overall mean, so one 10/10 can''t top a leaderboard. Each sport is ranked in SQL, and athletes with under three reviews always sit below the rest.'
-  - '**Guardrails on AI bios:** Stats and awards come from code, and Gemini writes only the bio. Any bio that states a number or honour missing from the source stats is thrown away.'
+  - '**Guardrails on AI bios:** Stats and awards come from code, and Gemini writes only the bio. Each bio is checked for numbers, in digits or words, and for honours such as titles, cups and named awards. If the source stats don''t back one up, a plain template is used instead. The check can''t spot every false claim, such as a wrong playing style.'
   - '**NFL data pipeline:** nflverse files are checked, loaded into an **Apache Iceberg** table by season, totalled with **DuckDB** and published to PostgreSQL. A bad load can be rolled back, and one that would lose over 20% of a season is refused.'
-  - '**Safe under concurrency:** The database allows one active review per user and athlete, so a double submit becomes an edit. **Redis** caching uses single-flight locks and jittered expiry so a cold cache doesn''t flood the database.'
+  - '**Safe under concurrency:** The database allows one active review per user and athlete, so a double submit becomes an edit. **Redis** caches rankings and rating distributions with jittered expiry, and when the rankings expire only one request per server process rebuilds them.'
   - '**Social features:** Follows, a feed, comments, likes and notifications, plus review reporting with an admin queue, behind a versioned **FastAPI** API with rate limits, cursor paging and revocable logins.'
 screenshots:
   - src: /images/projects/apex-list-rankings.png
