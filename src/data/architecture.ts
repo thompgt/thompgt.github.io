@@ -546,8 +546,11 @@ export const architecture: Record<string, Diagram> = {
 
   'trading-risk-dashboard': {
     summary:
-      'A Java simulator writes trades, prices, interest rates and contract details as CSV files. A Spark job first checks that the input is complete. If anything is missing, the job stops and names the bad row. Otherwise it calculates daily profit, then uses the positions in two ways: their profit under 500 past days, and a backtest that compares value-at-risk with what really happened on 250 days. A shared Java pricing module values every option and swap again on each of those days. The job writes the results as Parquet. ClickHouse loads them and calculates value-at-risk for any slice. A Spring Boot risk API reads ClickHouse, runs stress tests, keeps limits and alerts in PostgreSQL and sends live updates to a React dashboard.',
-    groups: [{ title: 'Spark job', area: [0, 1, 2, 2] }],
+      'A Java simulator writes trades, prices, interest rates and contract details as CSV files. A Spark job first checks that the input is complete. If anything is missing, the job stops and names the bad row. Otherwise it calculates daily profit, then uses the positions in two ways: their profit under 500 past days, and a backtest that compares value-at-risk with what really happened on 250 days. A shared Java pricing module values every option and swap again on each of those days. The job writes the results as Parquet. ClickHouse loads them and calculates value-at-risk for any slice. During a live day the simulator also sends new trades to Kafka. A second Spark job reads them every few seconds and adds their profit in each scenario to ClickHouse, while the risk API reads the same trades to show the latest ones. The Spring Boot risk API reads ClickHouse, runs stress tests, keeps limits and alerts in PostgreSQL and sends live updates to a React dashboard.',
+    groups: [
+      { title: 'Daily Spark job', area: [0, 1, 2, 2] },
+      { title: 'Live day', area: [0, 4, 0, 6] },
+    ],
     nodes: {
       simulator: n(0, 0, 'service', 'Simulator', 'Java, seeded'),
       files: n(1, 0, 'store', 'CSV files', 'Trades, prices, rates'),
@@ -559,6 +562,9 @@ export const architecture: Record<string, Diagram> = {
       scenarios: n(2, 2, 'service', 'Scenario profit', '500 past days'),
       parquet: n(1, 3, 'store', 'Parquet', 'Profit per scenario'),
       clickhouse: n(1, 4, 'store', 'ClickHouse', 'VaR for any slice'),
+      streaming: n(0, 4, 'service', 'Live Spark job', 'Every 5 seconds'),
+      kafka: n(0, 5, 'store', 'Kafka', 'One topic, by desk'),
+      live: n(0, 6, 'service', 'Live trades', 'Simulator, next day'),
       api: n(1, 5, 'service', 'Risk API', 'Spring Boot'),
       postgres: n(2, 5, 'store', 'PostgreSQL', 'Limits, alerts'),
       dashboard: n(1, 6, 'service', 'Dashboard', 'React, TypeScript'),
@@ -575,6 +581,10 @@ export const architecture: Record<string, Diagram> = {
       e('scenarios', 'parquet', { path: 'M475 293V374H361' }),
       e('backtest', 'parquet', { path: 'M95 293V374H209' }),
       e('parquet', 'clickhouse', { label: 'load' }),
+      e('live', 'kafka'),
+      e('kafka', 'streaming'),
+      e('streaming', 'clickhouse'),
+      e('kafka', 'api'),
       e('clickhouse', 'api'),
       e('api', 'postgres', { both: true }),
       e('api', 'dashboard', { label: 'live updates' }),
