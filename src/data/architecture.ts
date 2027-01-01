@@ -546,14 +546,14 @@ export const architecture: Record<string, Diagram> = {
 
   'trading-risk-dashboard': {
     summary:
-      'A Java simulator writes trades, prices and contract details as CSV files. A Spark job first checks that the input is complete. If anything is missing, the job stops and names the bad row. Otherwise it calculates daily profit, then uses the positions in two ways: their profit under 500 past days, and a backtest that compares value-at-risk with what really happened on 250 days. A shared Java pricing module values every option again on each of those days. The job writes the results as Parquet. ClickHouse loads them and calculates value-at-risk for any slice. A Spring Boot risk API reads ClickHouse, runs stress tests, keeps limits and alerts in PostgreSQL and sends live updates to a React dashboard.',
+      'A Java simulator writes trades, prices, interest rates and contract details as CSV files. A Spark job first checks that the input is complete. If anything is missing, the job stops and names the bad row. Otherwise it calculates daily profit, then uses the positions in two ways: their profit under 500 past days, and a backtest that compares value-at-risk with what really happened on 250 days. A shared Java pricing module values every option and swap again on each of those days. The job writes the results as Parquet. ClickHouse loads them and calculates value-at-risk for any slice. A Spring Boot risk API reads ClickHouse, runs stress tests, keeps limits and alerts in PostgreSQL and sends live updates to a React dashboard.',
     groups: [{ title: 'Spark job', area: [0, 1, 2, 2] }],
     nodes: {
       simulator: n(0, 0, 'service', 'Simulator', 'Java, seeded'),
-      files: n(1, 0, 'store', 'CSV files', 'Trades, prices, terms'),
+      files: n(1, 0, 'store', 'CSV files', 'Trades, prices, rates'),
       stop: n(0, 1, 'service', 'Job stops', 'Names the bad row'),
       complete: n(1, 1, 'decision', 'Input', 'complete?'),
-      pricing: n(2, 1, 'service', 'Option pricing', 'Black-Scholes, Java'),
+      pricing: n(2, 1, 'service', 'Pricing', 'Options and swaps'),
       backtest: n(0, 2, 'service', 'Backtest', '250 days checked'),
       daily: n(1, 2, 'service', 'Daily profit', 'Price and FX moves'),
       scenarios: n(2, 2, 'service', 'Scenario profit', '500 past days'),
