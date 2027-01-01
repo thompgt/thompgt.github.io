@@ -1,8 +1,8 @@
 ---
 title: NBA Scout Pro
 summary: An end-to-end NBA player analytics app, from a medallion lakehouse on Parquet and Iceberg through dbt gold models to a Next.js dashboard with percentile radars, shot charts, player archetypes and AI scouting reports.
-tags: [PyTorch, Causal Inference, Double ML, dbt, Pandera, scikit-learn, Iceberg, Parquet, Neon, Next.js]
-order: 3
+tags: [PyTorch, Causal Inference, Double ML, dbt, Pandera, MLflow, Iceberg, Parquet, Neon, Next.js]
+order: 7
 featured: true
 repo: https://github.com/thompgt/nba-scout-pro
 cover: /images/projects/nba-scout-court.jpg

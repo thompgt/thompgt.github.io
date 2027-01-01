@@ -1,8 +1,8 @@
 ---
 title: Trading Risk Dashboard
 summary: Works out daily profit and value-at-risk for 100,000 simulated trades in shares, futures, options and interest rate swaps, and shows them on a live dashboard with limits, breach alerts, stress tests and a backtest.
-tags: [Spring Boot, Spark, ClickHouse, Financial Risk, Derivatives, Fixed Income, Trading Systems, Stress Tests]
-order: 12
+tags: [Spring Boot, Spark, Financial Risk, Trading Systems, ClickHouse, Derivatives, Fixed Income, Stress Tests]
+order: 3
 cover: /images/projects/trading-risk-cover.png
 highlights:
   - '**Risk from replayed history:** an **Apache Spark** job in **Java** turns 100,000 trades into 7,591 positions, then works out what each would gain or lose if any of 500 past days happened again. That makes 3.8 million results per run.'
