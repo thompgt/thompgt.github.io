@@ -1,7 +1,7 @@
 ---
 title: ApexList
 summary: A Letterboxd-style platform for rating, reviewing and ranking athletes, with Bayesian leaderboards, AI bios checked against the source stats, and an Iceberg and DuckDB pipeline for NFL data.
-tags: [SQLAlchemy, React, MCP, FastAPI, Apache Iceberg, TypeScript, Redis, LLM Guardrails]
+tags: [SQLAlchemy, React, MCP, FastAPI, Apache Iceberg, TypeScript, Redis, LLM Guardrails, Social Media]
 order: 10
 cover: /images/projects/apex-list-sports-balls.jpg
 coverCredit:

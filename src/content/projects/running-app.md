@@ -1,7 +1,7 @@
 ---
 title: Running App
 summary: A Java and Spring Boot application for personal use that pulls my own Garmin training data into Postgres and TimescaleDB within a strict request quota, shows it in an Angular web app, and trains machine learning models on it to estimate and forecast my fitness.
-tags: [Java, Postgres, Spring Boot, TimescaleDB, REST API, Docker, SHAP, MLflow, Angular, PyTorch]
+tags: [PostgreSQL, Spring Boot, TimescaleDB, REST API, Docker, SHAP, MLflow, Angular, PyTorch]
 order: 9
 cover: /images/projects/running-app-shoes-1860s.jpg
 coverCredit:
