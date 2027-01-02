@@ -22,6 +22,7 @@ npm run preview   # serve the production build locally
 | Experience, skills, interests | `src/data/resume.json` (checked by `src/data/resume.ts` on every build) |
 | Résumé PDF (shown on `/resume`, linked from Contact) | `public/resume.pdf` |
 | Home page tech stack (categories, tools, logos) | `src/data/techstack.ts` |
+| Header and home page photos | `public/images/avatar.webp`, `public/images/portrait.webp` |
 | Projects (one Markdown file each) | `src/content/projects/` |
 | Project architecture diagrams (keyed by project file name) | `src/data/architecture.ts` |
 | Pages | `src/pages/` |

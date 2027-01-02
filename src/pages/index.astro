@@ -19,52 +19,68 @@ const focus = ['Machine Learning', 'AI Development', 'Data Engineering', 'Databa
 <Base>
   <!-- Hero -->
   <section class="flex min-h-[calc(100dvh-4rem)] flex-col justify-center py-20">
-    <h1 data-reveal class="text-5xl leading-[1.05] font-semibold tracking-tight text-fg sm:text-7xl">
-      {site.name}
-    </h1>
+    <div class="grid gap-10 md:grid-cols-[minmax(0,1fr)_16rem]">
+      <div>
+        <h1 data-reveal class="text-5xl leading-[1.05] font-semibold tracking-tight text-fg sm:text-7xl">
+          {site.name}
+        </h1>
 
-    <div data-reveal class="mt-5 space-y-1 text-xl font-medium text-accent sm:text-2xl">
-      <p>NYU alumni (CS &amp; DS '26)</p>
-      <p>Software engineer at Nomura</p>
-    </div>
+        <div data-reveal class="mt-5 space-y-1 text-xl font-medium text-accent sm:text-2xl">
+          <p>NYU alumni (CS &amp; DS '26)</p>
+          <p>Software engineer at Nomura</p>
+        </div>
 
-    <p data-reveal class="mt-6 max-w-2xl text-lg leading-relaxed text-body">
-      Data-driven problem solver with experience in data engineering, AI governance, and leading teams in building
-      SaaS products.
-    </p>
+        <p data-reveal class="mt-6 max-w-2xl text-lg leading-relaxed text-body">
+          Data-driven problem solver with experience in data engineering, AI governance, and leading teams in building
+          SaaS products.
+        </p>
 
-    <ul data-reveal class="mt-8 flex flex-wrap gap-2">
-      {
-        focus.map((f) => (
-          <li class="rounded-lg border border-fg/15 bg-surface px-4 py-2 text-sm font-medium text-fg">{f}</li>
-        ))
-      }
-    </ul>
+        <ul data-reveal class="mt-8 flex flex-wrap gap-2">
+          {
+            focus.map((f) => (
+              <li class="rounded-lg border border-fg/15 bg-surface px-4 py-2 text-sm font-medium text-fg">{f}</li>
+            ))
+          }
+        </ul>
 
-    <div data-reveal class="mt-10 flex flex-wrap items-center gap-3">
-      <a
-        href="/projects"
-        class="group inline-flex items-center gap-2 rounded-xl bg-fg px-5 py-3 text-sm font-semibold text-cream transition hover:bg-accent"
-      >
-        View projects
-        <Icon name="arrow-right" class="size-4 transition group-hover:translate-x-0.5" />
-      </a>
-      <a
-        href="/resume"
-        class="inline-flex items-center gap-2 rounded-xl border border-fg/15 px-5 py-3 text-sm font-semibold text-fg transition hover:border-fg/30 hover:bg-fg/5"
-      >
-        Resume
-      </a>
-      <div class="ml-1 flex gap-1">
-        <a href={site.links.github} aria-label="GitHub" class="rounded-lg p-2.5 text-body transition hover:bg-fg/5 hover:text-fg">
-          <Icon name="github" />
-        </a>
-        <a href={site.links.linkedin} aria-label="LinkedIn" class="rounded-lg p-2.5 text-body transition hover:bg-fg/5 hover:text-fg">
-          <Icon name="linkedin" />
-        </a>
-        <a href={`mailto:${site.email}`} aria-label="Email" class="rounded-lg p-2.5 text-body transition hover:bg-fg/5 hover:text-fg">
-          <Icon name="mail" />
-        </a>
+        <div data-reveal class="mt-10 flex flex-wrap items-center gap-3">
+          <a
+            href="/projects"
+            class="group inline-flex items-center gap-2 rounded-xl bg-fg px-5 py-3 text-sm font-semibold text-cream transition hover:bg-accent"
+          >
+            View projects
+            <Icon name="arrow-right" class="size-4 transition group-hover:translate-x-0.5" />
+          </a>
+          <a
+            href="/resume"
+            class="inline-flex items-center gap-2 rounded-xl border border-fg/15 px-5 py-3 text-sm font-semibold text-fg transition hover:border-fg/30 hover:bg-fg/5"
+          >
+            Resume
+          </a>
+          <div class="ml-1 flex gap-1">
+            <a href={site.links.github} aria-label="GitHub" class="rounded-lg p-2.5 text-body transition hover:bg-fg/5 hover:text-fg">
+              <Icon name="github" />
+            </a>
+            <a href={site.links.linkedin} aria-label="LinkedIn" class="rounded-lg p-2.5 text-body transition hover:bg-fg/5 hover:text-fg">
+              <Icon name="linkedin" />
+            </a>
+            <a href={`mailto:${site.email}`} aria-label="Email" class="rounded-lg p-2.5 text-body transition hover:bg-fg/5 hover:text-fg">
+              <Icon name="mail" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- From md up the photo matches the text column's height, from just above the name to just below the buttons. -->
+      <div data-reveal class="relative aspect-[4/5] w-full max-w-sm md:-my-3 md:aspect-auto md:max-w-none">
+        <img
+          src="/images/portrait.webp"
+          alt={`${site.name} in a purple NYU graduation gown on a city street`}
+          width="800"
+          height="1200"
+          fetchpriority="high"
+          class="absolute inset-0 size-full rounded-2xl object-cover object-[50%_35%]"
+        />
       </div>
     </div>
   </section>
