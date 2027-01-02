@@ -19,7 +19,7 @@
       "dates": "Jun 2024 – Aug 2025",
       "summary": "Two-time summer intern automating how reflections are built on Nomura’s Dremio lakehouse platform.",
       "points": [
-        "Designed a clustering-based reflection strategy within **Dremio**’s lakehouse architecture, improving query execution times by **200%**.",
+        "Designed a clustering-based reflection strategy within **Dremio**’s lakehouse architecture, making queries about **3x** faster (a **200%** speedup).",
         "Used clustering algorithms to group **SQL** query metadata and generate **7** optimized **Apache Iceberg** reflections, deploying the pipeline via **Helm** charts on a Kubernetes cluster to keep reflections aligned with evolving query patterns.",
         "Built an automated pipeline with a dedicated stage for difference-in-differences (DID) testing using **Dremio**’s workload tool.",
         "Streamlined model development with **MLflow** to track experiments, log feature importance, and tune hyperparameters.",

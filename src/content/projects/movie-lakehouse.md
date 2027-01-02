@@ -4,7 +4,6 @@ summary: A movie data platform that takes IMDb, MovieLens and review data throug
 tags: [Atoti, dbt, Polars, DuckDB, Dimensional Modeling, scikit-learn, TypeScript, Data Quality, Docker]
 order: 4
 featured: true
-repo: https://github.com/thompgt/IMDb_Sentiment_Analyzer
 cover: /images/projects/movies-clapperboard-2008.jpg
 coverCredit:
   text: 'Card photo: a clapperboard on the set of an O2 commercial, September 2008, by Mattbr, CC BY 2.0'
