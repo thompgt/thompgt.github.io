@@ -12,7 +12,9 @@ coverCredit:
 highlights:
   - Re-scores any season from 1950 onward under modern, historical, or fully custom points systems, applying the FIA countback rules to break ties, behind a typed **FastAPI** + **Pydantic v2** API with OpenAPI docs.
   - Built a versioned **DuckDB** data lake with raw, staging, and marts layers (bronze / silver / gold) stored as Parquet, plus an optional cloud copy in **Google BigQuery** and deployment on **Cloud Run**.
-  - Generates AI season reports through a RAG pipeline (Wikipedia → **ChromaDB** → Llama 3.1 on **Ollama**), exported as ReportLab PDFs with embedded Plotly charts.
+  - 'Answers **what-if** questions, such as a season without one driver, and keeps the shared drives of the 1950s together, so drivers who shared a car still split its points. A title is only awarded once the season is over; until then there is a leader.'
+  - 'Predicts each race''s finishing order from the grid, qualifying pace and recent form with **scikit-learn**. A past race is predicted by a model trained only on earlier seasons, and shown next to what really happened.'
+  - 'Generates AI season reports through a RAG pipeline (Wikipedia → **ChromaDB** → a language model), exported as ReportLab PDFs with embedded Plotly charts. A gateway picks the first model available from Gemini, **Vertex AI**, an OpenAI-compatible API and a local **Ollama**. Each report is cached for its exact scoring rules and season data, so a changed rule or result gets a new one.'
   - Exposes championship data to AI assistants through a **FastMCP** server and an in-browser race assistant, with **Redis**-backed rate limits and **Prometheus** metrics for monitoring.
 screenshots:
   - src: https://raw.githubusercontent.com/thompgt/F1_points_application/main/images/actual_vs_adjusted_1988.png
@@ -42,12 +44,13 @@ stackLayers:
   - { layer: Data sources, tools: 'Ergast database (1950–2024), Jolpica API for 2025 onward, optional fastf1 telemetry' }
   - { layer: Storage, tools: 'Versioned DuckDB lake (bronze / silver / gold Parquet), SQLAlchemy 2 over SQLite or PostgreSQL for caches, Google BigQuery cloud copy' }
   - { layer: Scoring & stats, tools: 'pandas points systems with FIA countback, per-season driver and constructor stats' }
+  - { layer: Predictions, tools: 'scikit-learn finishing-order model, with past races predicted from earlier seasons only' }
   - { layer: Caching, tools: 'Redis or database-backed head-to-head cache, in-process lru_cache' }
   - { layer: Serving, tools: 'FastAPI + Pydantic v2, uvicorn, server-rendered Jinja2 pages with ES-module JavaScript and Plotly.js' }
-  - { layer: AI, tools: 'Ollama (llama3.1:8b) reports with ChromaDB retrieval, Gemini / Vertex AI chat assistant, MCP server over SSE' }
-  - { layer: Reports, tools: 'ReportLab PDFs with Kaleido-rendered charts, Google Cloud Storage exports' }
+  - { layer: AI, tools: 'Season reports with ChromaDB retrieval and a chat assistant, both through one gateway (Gemini, Vertex AI, OpenAI-compatible, then Ollama llama3.1:8b), MCP server over SSE' }
+  - { layer: Reports, tools: 'ReportLab PDFs with Kaleido-rendered charts, cached by scoring rules and season data, optional Google Cloud Storage copies' }
   - { layer: Observability, tools: 'Prometheus metrics, health / readiness / liveness probes, structured logging, rate limiting' }
-  - { layer: Delivery, tools: 'Docker, Google Cloud Run, GitHub Actions (lint and tests on every push)' }
+  - { layer: Delivery, tools: 'Docker, Google Cloud Run, GitHub Actions (lint and tests on pull requests and pushes to main)' }
 ---
 
 Formula 1 has changed its points system many times: a win was worth 8 points in the 1950s, 9 in the 1980s, and 25 today, so titles from different eras can't be compared fairly. F1 Points Calculator fixes that by replaying the real finishing order of every race in a season and re-scoring it under whichever system you choose, whether that's the modern scale, a historical one, or one you design yourself. It answers questions like whether the 1988 title would have been closer under today's rules, and it shows that the result is rarely a simple rescale, because the shape of a whole season changes with how deep the points go. Behind the interface is a FastAPI service backed by a versioned DuckDB data lake, with AI-generated season reports and an assistant you can ask about any race.
