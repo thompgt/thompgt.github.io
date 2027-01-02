@@ -39,7 +39,7 @@ const monogram = (name: string) => name.replace(/[^A-Za-z]/g, '').slice(0, 2);
   <div data-reveal class="relative">
     {
       techStack.map((s, i) => (
-        <ul data-panel={s.id} hidden={i !== 0} class="ts-panel flex flex-wrap justify-center gap-4">
+        <ul data-panel={s.id} data-per-row={s.perRow} hidden={i !== 0} class="ts-panel flex flex-wrap justify-center gap-4">
           {s.tools.map((t, j) => (
             <li class="ts-tile card" tabindex="0" style={`--i:${j}`} aria-label={`${t.name}: ${t.blurb}`}>
               <div class="ts-logo">
@@ -118,6 +118,14 @@ const monogram = (name: string) => name.replace(/[^A-Za-z]/g, '').slice(0, 2);
   @media (min-width: 64rem) {
     .ts-tile {
       width: calc((100% - 3rem) / 4);
+    }
+    /* Three per row, with tiles the same size as in the four-tile panels. */
+    .ts-panel[data-per-row='3'] {
+      max-width: calc(75% - 0.25rem);
+      margin-inline: auto;
+    }
+    .ts-panel[data-per-row='3'] .ts-tile {
+      width: calc((100% - 2rem) / 3);
     }
   }
   .ts-tile {
